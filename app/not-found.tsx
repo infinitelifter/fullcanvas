@@ -2,6 +2,7 @@ import Link from "next/link";
 import { sans, mono } from "@/lib/fonts";
 import { SERVICE_ROUTES, pathFor } from "@/lib/routes";
 import { serviceCopy } from "@/lib/services";
+import { demoHref } from "@/lib/demo";
 import "@/app/globals.css";
 
 /**
@@ -27,7 +28,7 @@ export default function NotFound() {
             </p>
             <nav className="notfound__links" aria-label="Navigace">
               <Link href="/" className="btn-primary">Úvodní stránka</Link>
-              <Link href="/demo" className="hero__secondary">Živá ukázka →</Link>
+              <a href={demoHref("cs")} target="_blank" rel="noopener" className="hero__secondary">Živá ukázka →</a>
             </nav>
             <nav className="notfound__services" aria-label="Služby">
               {SERVICE_ROUTES.map((r) => (

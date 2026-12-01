@@ -8,6 +8,7 @@ import Reveal from "@/components/reveal";
 import Faq from "@/components/sections/faq";
 import FinalCta from "@/components/sections/final-cta";
 import { BookButton } from "@/components/booking";
+import { demoHref } from "@/lib/demo";
 
 /** Industry pages whose secondary button opens the live demo instead of the booking form. */
 const DEMO_CTA_PAGES = ["hotels", "weddings", "clinics", "car", "realestate"];
@@ -54,9 +55,9 @@ export default function ServicePage({ serviceKey, locale }: { serviceKey: string
             <BookButton className="btn-primary">{t.ctaPrimary}</BookButton>
             {c.ctaSecondary &&
               (DEMO_CTA_PAGES.includes(serviceKey) ? (
-                <Link href={pathFor("demo", locale)} className="hero__secondary hero__secondary--demo">
+                <a href={demoHref(locale)} target="_blank" rel="noopener" className="hero__secondary hero__secondary--demo">
                   {c.ctaSecondary}
-                </Link>
+                </a>
               ) : (
                 <BookButton className="hero__secondary hero__secondary--btn">{c.ctaSecondary}</BookButton>
               ))}

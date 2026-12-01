@@ -7,6 +7,11 @@ import type { Locale } from "@/lib/routes";
  */
 export const DEMO_URL = process.env.NEXT_PUBLIC_DEMO_URL ?? "https://demo.fullcanvas.cz";
 
+/**
+ * Every "try the demo" button opens the hub of demos by industry
+ * (demo.fullcanvas.cz/demos). The hub and most demos are Czech only, so the
+ * English site keeps the bilingual hotel demo.
+ */
 export function demoHref(locale: Locale): string {
-  return `${DEMO_URL}/?lang=${locale}`;
+  return locale === "cs" ? `${DEMO_URL}/demos` : `${DEMO_URL}/?lang=en`;
 }
