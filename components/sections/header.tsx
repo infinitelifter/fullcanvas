@@ -1,5 +1,6 @@
 "use client";
 
+import { demoHref } from "@/lib/demo";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
@@ -73,7 +74,7 @@ export default function Header({
     { href: anchor("sluzby"), label: t.nav.services },
     { href: anchor("postup"), label: t.nav.how },
     { href: anchor("faq"), label: t.nav.faq },
-    { href: pathFor("demo", locale), label: t.navDemo },
+    { href: demoHref(locale), label: t.navDemo, external: true },
     { href: anchor("kontakt"), label: t.nav.contact },
   ];
 
@@ -142,7 +143,13 @@ export default function Header({
           </div>
           <nav className="container sheet__nav" aria-label={t.navLabel}>
             {items.map((item) => (
-              <Link key={item.href} href={item.href} className="sheet__item" onClick={close}>
+              <Link
+                key={item.href}
+                href={item.href}
+                className="sheet__item"
+                onClick={close}
+                {...("external" in item ? { target: "_blank", rel: "noopener" } : {})}
+              >
                 {item.label}
               </Link>
             ))}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { demoHref } from "@/lib/demo";
 import type { Content } from "@/lib/content";
 import { pathFor, routesInGroup, type Locale } from "@/lib/routes";
 import { serviceCopy } from "@/lib/services";
@@ -50,7 +51,7 @@ export default function SiteFooter({
 
           <nav className="site-footer__col" aria-label={t.nav.footerCompany}>
             <h2 className="site-footer__heading">{t.nav.footerCompany}</h2>
-            <Link href={pathFor("demo", locale)}>{t.navDemo}</Link>
+            <a href={demoHref(locale)} target="_blank" rel="noopener">{t.navDemo}</a>
             <Link href={anchor("postup")}>{t.nav.how}</Link>
             <Link href={anchor("faq")}>{t.nav.faq}</Link>
             <Link href={anchor("kontakt")}>{t.nav.contact}</Link>
