@@ -148,7 +148,7 @@ export const SERVICES: readonly ServiceDef[] = [
           "Faktura přijde e-mailem. Někdo ji otevře, přepíše dodavatele, částky, DPH a splatnost do účetnictví, přiřadí objednávku a založí PDF. Při dvaceti fakturách denně je to půl úvazku, který nepřináší nic, co by v datech už nebylo.",
           "Chyby v přepisu se objeví až při párování plateb. Největší zdržení nejsou složité faktury, ale ty jednoduché, kterých je nejvíc.",
         ],
-        automateTitle: "Co do toho vstupuje a co z toho vychází",
+        automateTitle: "Digitalizace přijatých faktur: co vstupuje a co vychází",
         inputsTitle: "Vstupy",
         inputs: [
           "PDF faktury z e-mailové schránky",
