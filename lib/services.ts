@@ -702,6 +702,144 @@ export const SERVICES: readonly ServiceDef[] = [
     },
   },
 
+  /* ----------------------------------------------------------- reception */
+  {
+    key: "reception",
+    serviceType: "AI virtual receptionist",
+    copy: {
+      cs: {
+        nav: "Virtuální recepce s AI",
+        title: "Virtuální recepce s AI: odpověď na každou zprávu do minuty",
+        description:
+          "Virtuální recepce s AI odpoví na e-mail, formulář, SMS i WhatsApp do minuty, nabídne volný termín z kalendáře a lidem předá jen výjimky. Pilot do 30 dní.",
+        eyebrow: "AI · recepce pro firmy",
+        h1Pre: "Virtuální recepce s AI:",
+        h1Em: "odpověď na každou zprávu do minuty, i v noci.",
+        lead: "Virtuální recepce s AI odpoví na každou psanou zprávu zákazníka do minuty: e-mail, formulář na webu, SMS i WhatsApp. Pozná, co člověk chce, nabídne volný termín z vašeho kalendáře nebo orientační cenu a vašim lidem předá jen výjimky. Telefony nepřebírá.",
+        tldr: [
+          { k: "Pro koho", v: "Firmy, kam denně chodí poptávky a dotazy na termín a kde na ně nemá kdo hned odpovědět: kliniky, hotely, autoservisy, reality, služby." },
+          { k: "Co vstupuje", v: "Vaše schránka a formuláře, kalendář, ceník a odpovědi, které dnes píšete ručně." },
+          { k: "Co vychází", v: "Odpověď s termínem nebo cenou do minuty, rezervace v kalendáři a ranní přehled pro vaše lidi." },
+          { k: "Za jak dlouho", v: "Ukázka na vašich zprávách do týdne, pilot v provozu do 30 dní." },
+        ],
+        ctaSecondary: "Vyzkoušet živou ukázku →",
+        problemTitle: "Zákazník napíše v osm večer. Odpověď dostane ráno, od konkurence.",
+        problem: [
+          "Většina zpráv je pořád stejná: máte volno ve čtvrtek, kolik to stojí, kde zaparkuju, můžu termín přesunout. Odpovídá na ně někdo, kdo má zároveň na starosti telefon, lidi u pultu a vlastní práci. Večer a o víkendu neodpovídá nikdo.",
+          "Kdo čeká do rána, často už mezitím napsal jinam. Najmout recepční na noční směnu kvůli zprávám se nevyplatí. Recepce, která čte a odpovídá sama, ano.",
+        ],
+        automateTitle: "Co vstupuje a co vychází",
+        inputsTitle: "Vstupy",
+        inputs: ["E-mail, formulář na webu, SMS a WhatsApp", "Váš kalendář nebo rezervační systém", "Ceník, FAQ a odpovědi, které dnes píšete ručně", "Pravidla: co se smí potvrdit samo a co vždy schvaluje člověk"],
+        outputsTitle: "Výstupy",
+        outputs: ["Odpověď ve vašem tónu a v jazyce zákazníka", "Nabídnutý volný termín nebo orientační cena", "Rezervace zapsaná do kalendáře po potvrzení", "Výjimky předané správnému člověku se shrnutím"],
+        integrations:
+          "Napojení na e-mail (Microsoft 365 nebo Google), formulář na webu, SMS a WhatsApp a na kalendář nebo rezervační systém, který už používáte, pokud k němu existuje oficiální napojení. Jinak termín do odpovědi doplní váš člověk jedním kliknutím.",
+        beforeAfter: {
+          beforeTitle: "Ručně dnes",
+          afterTitle: "S Full Canvas",
+          before: ["Na zprávy se odpovídá mezi telefony, večer vůbec.", "Zákazník čeká hodiny na jednoduchou odpověď.", "Nikdo neví, kolik poptávek zůstalo bez odpovědi."],
+          after: ["Každá zpráva má odpověď do minuty, i v neděli večer.", "Termín nebo cena hned, rezervace v kalendáři.", "Ranní přehled ukáže, co přišlo a co čeká na člověka."],
+        },
+        stepsTitle: "Tři kroky od ukázky k provozu",
+        steps: STEPS_CS,
+        priceTitle: "Cena a termín",
+        priceLines: PRICE_CS,
+        faqTitle: "Časté otázky",
+        faqs: [
+          {
+            q: "Je to virtuální recepční, která zvedá telefon?",
+            a: "Ne. Vyřizuje psané zprávy: e-mail, formulář na webu, SMS a WhatsApp. Telefony dál berou vaši lidé.",
+          },
+          {
+            q: "Odejde zákazníkovi něco bez kontroly?",
+            a: "Na začátku ne. Váš člověk schvaluje každou odpověď jedním kliknutím. Co se později smí posílat samo, rozhodujete vy.",
+          },
+          {
+            q: "Pro jaké firmy se hodí?",
+            a: "Pro každou, kam chodí opakované dotazy na termín, cenu nebo dostupnost: kliniky a ordinace, hotely a svatební místa, autoservisy, realitní kanceláře a služby.",
+          },
+          {
+            q: "Kolik to stojí?",
+            a: "Začíná se ukázkou na vašich zprávách, zdarma. Pilot má pevnou cenu, kterou znáte před podpisem, a provoz měsíční paušál. Dohromady je to zlomek mzdy recepční na plný úvazek.",
+          },
+          {
+            q: "Kde běží data?",
+            a: "V EU, na účtu, který patří vaší firmě. Nic se nepoužívá k trénování cizích modelů.",
+          },
+        ],
+        summaryTitle: "Recepce, která odpovídá i ve chvílích, kdy ta vaše nemůže.",
+        summary: "Vyzkoušejte si živou ukázku, nebo nám pošlete deset starších zpráv a do týdne uvidíte, jak by na ně odpověděla.",
+        related: ["demo", "clinics", "hotels"],
+      },
+      en: {
+        nav: "AI virtual receptionist",
+        title: "AI virtual receptionist: every message answered within a minute",
+        description:
+          "An AI virtual receptionist answers email, web forms, SMS and WhatsApp within a minute, offers a free slot from your calendar and passes on only exceptions. Pilot in 30 days.",
+        eyebrow: "AI · reception for businesses",
+        h1Pre: "AI virtual receptionist:",
+        h1Em: "every message answered within a minute, even at night.",
+        lead: "An AI virtual receptionist answers every written customer message within a minute: email, web form, SMS and WhatsApp. It works out what the person wants, offers a free slot from your calendar or a rough price, and passes only the exceptions to your people. It does not take phone calls.",
+        tldr: [
+          { k: "For whom", v: "Businesses that get inquiries and booking questions every day with nobody free to answer at once: clinics, hotels, car services, real estate, services." },
+          { k: "What goes in", v: "Your inbox and forms, your calendar, price list and the replies you write by hand today." },
+          { k: "What comes out", v: "A reply with a slot or price within a minute, a booking in the calendar and a morning summary for your team." },
+          { k: "How long", v: "Preview on your own messages within a week, pilot live within 30 days." },
+        ],
+        ctaSecondary: "Try the live demo →",
+        problemTitle: "A customer writes at 8 pm. They get an answer in the morning, from a competitor.",
+        problem: [
+          "Most messages are the same: are you free on Thursday, how much is it, where do I park, can I move my slot. Whoever answers them also handles the phone, people at the desk and their own work. Evenings and weekends, nobody answers.",
+          "Whoever waits until morning has often written elsewhere by then. Hiring a night receptionist for messages doesn't pay. A reception that reads and replies on its own does.",
+        ],
+        automateTitle: "What goes in and what comes out",
+        inputsTitle: "Inputs",
+        inputs: ["Email, web form, SMS and WhatsApp", "Your calendar or booking system", "Price list, FAQ and the replies you write by hand today", "Rules: what may be confirmed automatically and what a person always approves"],
+        outputsTitle: "Outputs",
+        outputs: ["A reply in your tone and the customer's language", "A free slot or a rough price offered", "A booking written to the calendar once confirmed", "Exceptions passed to the right person with a summary"],
+        integrations:
+          "Connected to email (Microsoft 365 or Google), web forms, SMS and WhatsApp, and to the calendar or booking system you already use where an official integration exists. Otherwise your person adds the slot to the reply in one click.",
+        beforeAfter: {
+          beforeTitle: "By hand today",
+          afterTitle: "With Full Canvas",
+          before: ["Messages are answered between calls, not at all in the evening.", "Customers wait hours for a simple answer.", "Nobody knows how many inquiries went unanswered."],
+          after: ["Every message answered within a minute, even on Sunday evening.", "A slot or price straight away, the booking in the calendar.", "A morning summary shows what came in and what waits for a person."],
+        },
+        stepsTitle: "Three steps from preview to production",
+        steps: STEPS_EN,
+        priceTitle: "Price and timeline",
+        priceLines: PRICE_EN,
+        faqTitle: "FAQ",
+        faqs: [
+          {
+            q: "Is it a virtual receptionist that answers the phone?",
+            a: "No. It handles written messages: email, web forms, SMS and WhatsApp. Your people still take the calls.",
+          },
+          {
+            q: "Does anything reach a customer unchecked?",
+            a: "Not at the start. Your person approves every reply in one click. What may later go out on its own is your decision.",
+          },
+          {
+            q: "Which businesses is it for?",
+            a: "Any business that gets repeated questions about slots, prices or availability: clinics and practices, hotels and wedding venues, car services, real estate agencies and services.",
+          },
+          {
+            q: "How much does it cost?",
+            a: "It starts with a free preview on your own messages. The pilot has a fixed price you know before signing, and operation a monthly fee. Together it is a fraction of a full-time receptionist's salary.",
+          },
+          {
+            q: "Where does the data live?",
+            a: "In the EU, on an account your company owns. Nothing is used to train third-party models.",
+          },
+        ],
+        summaryTitle: "A reception that answers even when yours can't.",
+        summary: "Try the live demo, or send us ten past messages and within a week you'll see how it would have answered them.",
+        related: ["demo", "clinics", "hotels"],
+      },
+    },
+  },
+
   /* -------------------------------------------------------------- hotels */
   {
     key: "hotels",
@@ -1039,7 +1177,7 @@ export const SERVICES: readonly ServiceDef[] = [
         ],
         summaryTitle: "Žádná zpráva pacienta bez odpovědi. Žádný zrušený termín prázdný.",
         summary: "Pošlete nám pár anonymizovaných zpráv pacientů a do týdne uvidíte, co by s nimi systém udělal podle vašich pravidel.",
-        related: ["demo", "email", "knowledge"],
+        related: ["demo", "reception", "email"],
       },
       en: {
         nav: "AI reception for clinics",
@@ -1101,7 +1239,7 @@ export const SERVICES: readonly ServiceDef[] = [
         ],
         summaryTitle: "No patient message without a reply. No cancelled slot left empty.",
         summary: "Send us a few anonymised patient messages and within a week you'll see what the system would do with them under your rules.",
-        related: ["demo", "email", "knowledge"],
+        related: ["demo", "reception", "email"],
       },
     },
   },

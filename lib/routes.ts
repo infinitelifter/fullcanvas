@@ -55,6 +55,13 @@ export const SERVICE_ROUTES: readonly RouteDef[] = [
     priority: 0.9,
   },
   {
+    key: "reception",
+    group: "services",
+    paths: { cs: "/virtualni-recepce", en: "/en/ai-virtual-receptionist" },
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
     key: "hotels",
     group: "services",
     paths: { cs: "/ai-pro-hotely", en: "/en/ai-for-hotels" },
