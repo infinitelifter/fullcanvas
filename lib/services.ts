@@ -128,14 +128,14 @@ export const SERVICES: readonly ServiceDef[] = [
     serviceType: "Invoice processing automation",
     copy: {
       cs: {
-        nav: "Automatizace faktur",
-        title: "Automatizace faktur: z e-mailu do účetnictví bez přepisování",
+        nav: "Vytěžování faktur",
+        title: "Vytěžování faktur: z e-mailu do účetnictví bez přepisování",
         description:
-          "Automatizace faktur pro firmy: přijaté faktury se přečtou, zkontrolují a objeví v účetnictví ke schválení. Pilot v provozu do 30 dní.",
-        eyebrow: "AI automatizace · faktury",
-        h1Pre: "Automatizace faktur:",
+          "Vytěžování faktur pomocí AI: přijaté faktury se přečtou, zkontrolují a objeví v účetnictví ke schválení. Napojení na Pohodu i ERP. Pilot do 30 dní.",
+        eyebrow: "AI · faktury a doklady",
+        h1Pre: "Vytěžování faktur:",
         h1Em: "z e-mailu do účetnictví bez přepisování.",
-        lead: "Automatizace faktur znamená, že přijaté faktury se přečtou, zkontrolují proti objednávce a objeví se v účetnictví ke schválení. Lidé kontrolují výjimky, ne každý doklad.",
+        lead: "Vytěžování faktur znamená, že se přijaté faktury přečtou, zkontrolují proti objednávce a objeví se v účetnictví ke schválení. Lidé kontrolují výjimky, ne každý doklad.",
         tldr: [
           { k: "Pro koho", v: "Firmy, které měsíčně ručně přepisují desítky až stovky přijatých faktur." },
           { k: "Co vstupuje", v: "PDF a skeny faktur z e-mailu nebo složky, objednávky z ERP." },
@@ -191,14 +191,14 @@ export const SERVICES: readonly ServiceDef[] = [
         ],
         priceTitle: "Cena a termín",
         priceLines: PRICE_CS,
-        faqTitle: "Časté otázky k automatizaci faktur",
+        faqTitle: "Časté otázky",
         faqs: [
           {
-            q: "Kolik stojí automatizace faktur pro malou firmu?",
+            q: "Kolik stojí vytěžování faktur pro malou firmu?",
             a: "Začíná se zkouškou zdarma na 20 vašich fakturách. Pilot má pevnou cenu, kterou znáte před podpisem; záleží na tom, odkud faktury chodí a kam mají jít.",
           },
           {
-            q: "Jak dlouho trvá nasazení automatizace faktur?",
+            q: "Jak dlouho trvá nasazení?",
             a: "Ukázku na vašich datech máte do týdne, pilot je v ostrém provozu do 30 dní od podpisu. Zkoušku na 20 fakturách uvidíte do týdne.",
           },
           {
@@ -220,14 +220,14 @@ export const SERVICES: readonly ServiceDef[] = [
         related: ["email", "quotes", "demo"],
       },
       en: {
-        nav: "Invoice automation",
-        title: "Invoice automation: from email to your books without retyping",
+        nav: "Invoice data extraction",
+        title: "Invoice data extraction: from email to your books without retyping",
         description:
-          "Invoice automation for companies: incoming invoices are read, checked and land in your accounting system for approval. Pilot live within 30 days.",
-        eyebrow: "AI automation · invoices",
-        h1Pre: "Invoice automation:",
+          "Invoice data extraction with AI: incoming invoices are read, checked and land in your accounting system for approval. Pilot live within 30 days.",
+        eyebrow: "AI · invoices and documents",
+        h1Pre: "Invoice data extraction:",
         h1Em: "from email to your books without retyping.",
-        lead: "Invoice automation means incoming invoices are read, checked against the purchase order and appear in your accounting system for approval. People review the exceptions, not every document.",
+        lead: "Invoice data extraction means incoming invoices are read, checked against the purchase order and appear in your accounting system for approval. People review the exceptions, not every document.",
         tldr: [
           { k: "For whom", v: "Companies that retype dozens to hundreds of supplier invoices a month by hand." },
           { k: "What goes in", v: "Invoice PDFs and scans from email or a folder, purchase orders from your ERP." },
@@ -273,14 +273,14 @@ export const SERVICES: readonly ServiceDef[] = [
         ],
         priceTitle: "Price and timeline",
         priceLines: PRICE_EN,
-        faqTitle: "Invoice automation FAQ",
+        faqTitle: "FAQ",
         faqs: [
           {
-            q: "How much does invoice automation cost for a small company?",
+            q: "How much does invoice data extraction cost for a small company?",
             a: "It starts with a free test on 20 of your invoices. The pilot has a fixed price you know before you sign; it depends on where invoices come from and where they need to go.",
           },
           {
-            q: "How long does it take to deploy invoice automation?",
+            q: "How long does it take to deploy?",
             a: "A preview on your own data within a week, pilot live within 30 days of signing. The 20-invoice test comes back within a week.",
           },
           {
@@ -309,14 +309,14 @@ export const SERVICES: readonly ServiceDef[] = [
     serviceType: "Email and inquiry triage automation",
     copy: {
       cs: {
-        nav: "Automatizace e-mailů a poptávek",
-        title: "Automatizace e-mailů a poptávek: odpověď do minuty, i v noci",
+        nav: "Automatické odpovědi na poptávky",
+        title: "Automatické odpovědi na poptávky: připravené do minuty",
         description:
-          "Automatizace e-mailů a poptávek: každý dotaz z e-mailu nebo webu dostane do minuty odpověď s cenou či volným termínem. Pošta roztříděná, lidé jen schvalují.",
-        eyebrow: "AI automatizace · e-maily a poptávky",
-        h1Pre: "Automatizace e-mailů a poptávek:",
-        h1Em: "roztříděná pošta a hotové koncepty odpovědí.",
-        lead: "Automatizace e-mailů a poptávek roztřídí příchozí poštu podle toho, co v ní je, připraví koncept odpovědi a předá člověku jen to, co vyžaduje rozhodnutí. Poptávka dostane odpověď do minut, ne do odpoledne.",
+          "Automatické odpovědi na poptávky z e-mailu i webu: koncept s cenou nebo volným termínem do minuty a roztříděná pošta. Odesílá váš člověk. Pilot do 30 dní.",
+        eyebrow: "AI · e-maily a poptávky",
+        h1Pre: "Automatické odpovědi na poptávky:",
+        h1Em: "koncept do minuty, odeslaný jedním kliknutím.",
+        lead: "Automatické odpovědi na poptávky připraví do minuty koncept odpovědi ve vašem tónu, s cenou nebo volným termínem, a zbytek pošty roztřídí podle toho, co v ní je. Člověk odpověď zkontroluje a odešle jedním kliknutím.",
         tldr: [
           { k: "Pro koho", v: "Firmy, kde jedna schránka denně sbírá poptávky, objednávky, reklamace a dotazy dohromady." },
           { k: "Co vstupuje", v: "Sdílená schránka nebo formulář na webu, ceník a pravidla, podle kterých dnes odpovídáte." },
@@ -353,7 +353,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_CS,
         priceTitle: "Cena a termín",
         priceLines: PRICE_CS,
-        faqTitle: "Časté otázky k automatizaci e-mailů",
+        faqTitle: "Časté otázky",
         faqs: [
           {
             q: "Odesílá systém e-maily sám?",
@@ -381,14 +381,14 @@ export const SERVICES: readonly ServiceDef[] = [
         related: ["invoices", "quotes", "knowledge"],
       },
       en: {
-        nav: "Email and inquiry automation",
-        title: "Email and inquiry automation: a reply within a minute, 24/7",
+        nav: "Automated inquiry replies",
+        title: "Automated inquiry replies: drafted within a minute",
         description:
-          "Email and inquiry automation: every email or web inquiry gets a reply with a price or a free slot within a minute. Inbox sorted, people only approve.",
-        eyebrow: "AI automation · email and inquiries",
-        h1Pre: "Email and inquiry automation:",
-        h1Em: "a sorted inbox and drafted replies.",
-        lead: "Email and inquiry automation sorts incoming mail by what is in it, drafts a reply and hands a person only what needs a decision. An inquiry gets an answer in minutes, not by the afternoon.",
+          "Automated inquiry replies for email and web forms: a draft with a price or a free slot within a minute and a sorted inbox. Your person sends it. Pilot in 30 days.",
+        eyebrow: "AI · email and inquiries",
+        h1Pre: "Automated inquiry replies:",
+        h1Em: "a draft within a minute, sent in one click.",
+        lead: "Automated inquiry replies draft an answer within a minute in your tone, with a price or a free slot, and sort the rest of your mail by what is in it. A person checks the reply and sends it in one click.",
         tldr: [
           { k: "For whom", v: "Companies where one mailbox collects inquiries, orders, complaints and questions all at once." },
           { k: "What goes in", v: "A shared mailbox or web form, your price list and the rules you reply by today." },
@@ -417,7 +417,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_EN,
         priceTitle: "Price and timeline",
         priceLines: PRICE_EN,
-        faqTitle: "Email automation FAQ",
+        faqTitle: "FAQ",
         faqs: [
           {
             q: "Does the system send emails on its own?",
@@ -450,14 +450,14 @@ export const SERVICES: readonly ServiceDef[] = [
     serviceType: "Quote generation automation",
     copy: {
       cs: {
-        nav: "Automatizace nabídek",
-        title: "Automatizace cenových nabídek: nabídka za minuty místo hodin",
+        nav: "Tvorba cenových nabídek",
+        title: "Tvorba cenových nabídek s AI: nabídka za minuty místo hodin",
         description:
-          "Automatizace cenových nabídek: z poptávky vznikne kalkulace a nabídka ve vašem formátu za minuty. Rychlejší nabídka vyhrává zakázky.",
-        eyebrow: "AI automatizace · nabídky",
-        h1Pre: "Automatizace cenových nabídek:",
+          "Tvorba cenových nabídek s AI: z poptávky vznikne kalkulace a nabídka ve vašem formátu za minuty. Obchodník jen zkontroluje a odešle. Pilot do 30 dní.",
+        eyebrow: "AI · nabídky a kalkulace",
+        h1Pre: "Tvorba cenových nabídek s AI:",
         h1Em: "nabídka za minuty místo hodin.",
-        lead: "Automatizace cenových nabídek vezme poptávku, vytáhne z ní položky a množství, spočítá cenu podle vašeho ceníku a připraví nabídku ve vašem formátu. Obchodník ji zkontroluje a odešle.",
+        lead: "Tvorba cenových nabídek s AI vezme poptávku, vytáhne z ní položky a množství, spočítá cenu podle vašeho ceníku a připraví nabídku ve vašem formátu. Obchodník ji zkontroluje a odešle.",
         tldr: [
           { k: "Pro koho", v: "Firmy, kde každá poptávka znamená hodinu v Excelu a šabloně, než odejde nabídka." },
           { k: "Co vstupuje", v: "Poptávka e-mailem nebo z formuláře, ceník, pravidla slev a dopravy." },
@@ -486,7 +486,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_CS,
         priceTitle: "Cena a termín",
         priceLines: PRICE_CS,
-        faqTitle: "Časté otázky k automatizaci nabídek",
+        faqTitle: "Časté otázky",
         faqs: [
           {
             q: "Může nabídka odejít bez kontroly obchodníka?",
@@ -497,7 +497,7 @@ export const SERVICES: readonly ServiceDef[] = [
             a: "Systém ji označí a nabídne nejbližší položky z ceníku. Rozhodne obchodník. Nic se nevymýšlí.",
           },
           {
-            q: "Jak dlouho trvá nasazení automatizace nabídek?",
+            q: "Jak dlouho trvá nasazení?",
             a: "Ukázku na vašich datech máte do týdne, pilot je v ostrém provozu do 30 dní od podpisu.",
           },
           {
@@ -510,14 +510,14 @@ export const SERVICES: readonly ServiceDef[] = [
         related: ["email", "invoices", "knowledge"],
       },
       en: {
-        nav: "Quote automation",
-        title: "Quote automation: a price quote in minutes instead of hours",
+        nav: "AI quote generation",
+        title: "AI quote generation: a price quote in minutes instead of hours",
         description:
-          "Quote automation: an inquiry becomes a calculation and a quote in your format within minutes. The faster quote wins the job. Pilot live within 30 days.",
-        eyebrow: "AI automation · quotes",
-        h1Pre: "Quote automation:",
+          "AI quote generation: an inquiry becomes a calculation and a quote in your format within minutes. The faster quote wins the job. Pilot live within 30 days.",
+        eyebrow: "AI · quotes and calculations",
+        h1Pre: "AI quote generation:",
         h1Em: "a price quote in minutes instead of hours.",
-        lead: "Quote automation takes an inquiry, extracts items and quantities, prices them from your price list and prepares a quote in your format. A salesperson reviews and sends it.",
+        lead: "AI quote generation takes an inquiry, extracts items and quantities, prices them from your price list and prepares a quote in your format. A salesperson reviews and sends it.",
         tldr: [
           { k: "For whom", v: "Companies where every inquiry means an hour in Excel and a template before a quote goes out." },
           { k: "What goes in", v: "An inquiry by email or form, your price list, discount and shipping rules." },
@@ -546,7 +546,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_EN,
         priceTitle: "Price and timeline",
         priceLines: PRICE_EN,
-        faqTitle: "Quote automation FAQ",
+        faqTitle: "FAQ",
         faqs: [
           {
             q: "Can a quote go out without a salesperson checking it?",
@@ -556,7 +556,7 @@ export const SERVICES: readonly ServiceDef[] = [
             q: "What if the inquiry contains an item we do not sell?",
             a: "The system flags it and suggests the closest items from your price list. The salesperson decides. Nothing is invented.",
           },
-          { q: "How long does it take to deploy quote automation?", a: "A preview on your own data within a week, pilot live within 30 days of signing." },
+          { q: "How long does it take to deploy?", a: "A preview on your own data within a week, pilot live within 30 days of signing." },
           {
             q: "Do we need a CRM?",
             a: "No. A price list and a quote template are enough. The quote can be generated as a PDF and sent from your mailbox.",
@@ -575,14 +575,14 @@ export const SERVICES: readonly ServiceDef[] = [
     serviceType: "AI company knowledge base with citations",
     copy: {
       cs: {
-        nav: "AI firemní znalosti",
-        title: "AI firemní znalostní báze: odpovědi z vašich dokumentů s citací",
+        nav: "AI chatbot pro firmy",
+        title: "AI chatbot pro firmy: odpovědi z vašich dokumentů s citací",
         description:
-          "AI firemní znalostní báze: zeptáte se vlastními slovy, odpověď přijde z vašich dokumentů s odkazem na stranu. Nevymýšlí si. Pilot do 30 dní.",
-        eyebrow: "AI automatizace · firemní znalosti",
-        h1Pre: "AI firemní znalostní báze:",
+          "AI chatbot pro firmy, který odpovídá jen z vašich dokumentů: smluv, směrnic, manuálů a ceníků, s odkazem na stranu. Nevymýšlí si. Pilot do 30 dní.",
+        eyebrow: "AI · firemní znalosti",
+        h1Pre: "AI chatbot pro firmy:",
         h1Em: "odpovědi z vašich dokumentů, s citací.",
-        lead: "AI firemní znalostní báze odpovídá na otázky lidí ve firmě jen z vašich dokumentů: smluv, směrnic, manuálů, ceníků. Ke každé odpovědi přiloží zdroj, dokument a stranu. Když odpověď nezná, řekne to.",
+        lead: "AI chatbot pro firmy odpovídá na otázky lidí ve firmě jen z vašich dokumentů: smluv, směrnic, manuálů, ceníků. Ke každé odpovědi přiloží zdroj, dokument a stranu. Když odpověď nezná, řekne to.",
         tldr: [
           { k: "Pro koho", v: "Firmy, kde se stejné otázky ptají pořád dokola a odpověď zná jen pár lidí." },
           { k: "Co vstupuje", v: "Dokumenty, které už máte: PDF, Word, sdílené disky, wiki." },
@@ -611,7 +611,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_CS,
         priceTitle: "Cena a termín",
         priceLines: PRICE_CS,
-        faqTitle: "Časté otázky k AI znalostní bázi",
+        faqTitle: "Časté otázky",
         faqs: [
           {
             q: "AI si přece vymýšlí. Jak tomu zabráníte?",
@@ -626,7 +626,7 @@ export const SERVICES: readonly ServiceDef[] = [
             a: "Ano. Kdo nesmí vidět dokument, nedostane z něj ani odpověď. Oprávnění přebíráme z místa, kde dokumenty leží.",
           },
           {
-            q: "Jak dlouho trvá nasazení AI znalostní báze?",
+            q: "Jak dlouho trvá nasazení?",
             a: "Ukázku máte do týdne, pilot na vybrané sadě dokumentů je v provozu do 30 dní od podpisu.",
           },
           {
@@ -639,14 +639,14 @@ export const SERVICES: readonly ServiceDef[] = [
         related: ["email", "invoices", "demo"],
       },
       en: {
-        nav: "AI company knowledge base",
-        title: "AI company knowledge base: answers from your documents, with citations",
+        nav: "AI chatbot for companies",
+        title: "AI chatbot for companies: answers from your documents, with citations",
         description:
-          "AI company knowledge base: ask in your own words, get an answer from your own documents with a link to the page. It does not make things up. Pilot in 30 days.",
-        eyebrow: "AI automation · company knowledge",
-        h1Pre: "AI company knowledge base:",
+          "An AI chatbot for companies that answers only from your own documents, with a link to the page. It does not make things up. Pilot in 30 days.",
+        eyebrow: "AI · company knowledge",
+        h1Pre: "AI chatbot for companies:",
         h1Em: "answers from your documents, with citations.",
-        lead: "An AI company knowledge base answers your people's questions only from your documents: contracts, policies, manuals, price lists. Every answer cites its source, document and page. When it does not know, it says so.",
+        lead: "An AI chatbot for companies answers your people's questions only from your documents: contracts, policies, manuals, price lists. Every answer cites its source, document and page. When it does not know, it says so.",
         tldr: [
           { k: "For whom", v: "Companies where the same questions get asked over and over and only a few people know the answer." },
           { k: "What goes in", v: "Documents you already have: PDF, Word, shared drives, wikis." },
@@ -675,7 +675,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_EN,
         priceTitle: "Price and timeline",
         priceLines: PRICE_EN,
-        faqTitle: "AI knowledge base FAQ",
+        faqTitle: "FAQ",
         faqs: [
           {
             q: "AI makes things up. How do you prevent that?",
@@ -708,14 +708,14 @@ export const SERVICES: readonly ServiceDef[] = [
     serviceType: "AI automation for hotels and guest communication",
     copy: {
       cs: {
-        nav: "AI automatizace pro hotely",
-        title: "AI pro hotely a penziony: dotazy hostů zodpovězené do minuty",
+        nav: "AI pro hotely",
+        title: "AI pro hotely: dotazy hostů zodpovězené do minuty",
         description:
-          "AI automatizace pro hotely a penziony: dotazy a rezervační poptávky zodpovězené do minuty v jazyce hosta, recepce jen potvrzuje. Pilot do 30 dní.",
-        eyebrow: "AI automatizace · hotely",
-        h1Pre: "AI automatizace pro hotely:",
+          "AI pro hotely, resorty a penziony: dotazy a rezervační poptávky zodpovězené do minuty v jazyce hosta, recepce jen potvrzuje. Pilot do 30 dní.",
+        eyebrow: "Hotely, resorty a penziony",
+        h1Pre: "AI pro hotely:",
         h1Em: "dotazy hostů zodpovězené do minuty.",
-        lead: "AI automatizace pro hotely odpovídá na dotazy a rezervační poptávky hostů do minuty, v jazyce, kterým píší, a nabídne volné termíny z vašeho kalendáře. Recepce jen potvrzuje a řeší výjimky.",
+        lead: "AI pro hotely odpovídá na dotazy a rezervační poptávky hostů do minuty, v jazyce, kterým píší, a nabídne volné termíny z vašeho kalendáře. Recepce jen potvrzuje a řeší výjimky.",
         tldr: [
           { k: "Pro koho", v: "Hotely a penziony, kde recepce denně odpovídá na desítky stejných e-mailů a zmeškává hovory." },
           { k: "Co vstupuje", v: "E-maily a formuláře hostů, dostupnost a ceník, vaše pravidla (check-in, storno, parkování)." },
@@ -746,7 +746,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_CS,
         priceTitle: "Cena a termín",
         priceLines: PRICE_CS,
-        faqTitle: "Časté otázky k AI pro hotely",
+        faqTitle: "Časté otázky hotelů",
         faqs: [
           {
             q: "Nahradí to recepci?",
@@ -761,7 +761,7 @@ export const SERVICES: readonly ServiceDef[] = [
             a: "Ano, pokud má API nebo export dostupnosti.",
           },
           {
-            q: "Jak dlouho trvá nasazení AI automatizace v hotelu?",
+            q: "Jak dlouho trvá nasazení v hotelu?",
             a: "Ukázku na vašich datech máte do týdne, pilot je v ostrém provozu do 30 dní od podpisu. Ukázku si můžete vyzkoušet hned.",
           },
           {
@@ -774,14 +774,14 @@ export const SERVICES: readonly ServiceDef[] = [
         related: ["weddings", "demo", "email"],
       },
       en: {
-        nav: "AI automation for hotels",
-        title: "AI automation for hotels: guest inquiries answered within a minute",
+        nav: "AI for hotels",
+        title: "AI for hotels: guest inquiries answered within a minute",
         description:
-          "AI automation for hotels and guesthouses: guest inquiries and booking requests answered within a minute in the guest's language; reception only confirms. Pilot in 30 days.",
-        eyebrow: "AI automation · hotels",
-        h1Pre: "AI automation for hotels:",
+          "AI for hotels, resorts and guesthouses: guest inquiries and booking requests answered within a minute in the guest's language; reception only confirms. Pilot in 30 days.",
+        eyebrow: "Hotels, resorts and guesthouses",
+        h1Pre: "AI for hotels:",
         h1Em: "guest inquiries answered within a minute.",
-        lead: "AI automation for hotels answers guest inquiries and booking requests within a minute, in the language they write in, and offers free dates from your calendar. Reception only confirms and handles exceptions.",
+        lead: "AI for hotels answers guest inquiries and booking requests within a minute, in the language they write in, and offers free dates from your calendar. Reception only confirms and handles exceptions.",
         tldr: [
           { k: "For whom", v: "Hotels and guesthouses where reception answers dozens of the same emails a day and misses calls." },
           { k: "What goes in", v: "Guest emails and forms, availability and rates, your rules (check-in, cancellation, parking)." },
@@ -812,7 +812,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_EN,
         priceTitle: "Price and timeline",
         priceLines: PRICE_EN,
-        faqTitle: "AI for hotels FAQ",
+        faqTitle: "Hotel FAQ",
         faqs: [
           {
             q: "Does it replace reception?",
@@ -876,7 +876,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_CS,
         priceTitle: "Cena a termín",
         priceLines: PRICE_CS,
-        faqTitle: "Časté otázky k AI pro svatební místa",
+        faqTitle: "Časté otázky svatebních míst",
         faqs: [
           {
             q: "Nepřijdeme o osobní přístup?",
@@ -941,7 +941,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_EN,
         priceTitle: "Price and timeline",
         priceLines: PRICE_EN,
-        faqTitle: "AI for wedding venues FAQ",
+        faqTitle: "Wedding venue FAQ",
         faqs: [
           {
             q: "Won't we lose the personal touch?",
@@ -1014,7 +1014,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_CS,
         priceTitle: "Cena a termín",
         priceLines: PRICE_CS,
-        faqTitle: "Časté otázky k AI recepci pro kliniky",
+        faqTitle: "Časté otázky klinik a ordinací",
         faqs: [
           {
             q: "Odpovídá systém na zdravotní otázky?",
@@ -1079,7 +1079,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_EN,
         priceTitle: "Price and timeline",
         priceLines: PRICE_EN,
-        faqTitle: "AI reception for clinics FAQ",
+        faqTitle: "Clinic FAQ",
         faqs: [
           {
             q: "Does the system answer medical questions?",
@@ -1112,7 +1112,7 @@ export const SERVICES: readonly ServiceDef[] = [
     serviceType: "AI automation for car dealers and car services",
     copy: {
       cs: {
-        nav: "AI pro autosalony a autoservisy",
+        nav: "AI pro autoservisy a autosalony",
         title: "AI pro autoservisy a autosalony: termín servisu do minuty",
         description:
           "AI pro autoservisy a autosalony: poptávka servisu nebo zkušební jízdy zodpovězená do minuty, s volným termínem z kalendáře a všemi údaji o voze. I pro více poboček.",
@@ -1149,7 +1149,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_CS,
         priceTitle: "Cena a termín",
         priceLines: PRICE_CS,
-        faqTitle: "Časté otázky k AI pro autoservisy",
+        faqTitle: "Časté otázky autoservisů",
         faqs: [
           {
             q: "Nahradí to přijímacího technika?",
@@ -1214,7 +1214,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_EN,
         priceTitle: "Price and timeline",
         priceLines: PRICE_EN,
-        faqTitle: "AI for car services FAQ",
+        faqTitle: "Car service FAQ",
         faqs: [
           {
             q: "Does it replace the service advisor?",
@@ -1284,7 +1284,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_CS,
         priceTitle: "Cena a termín",
         priceLines: PRICE_CS,
-        faqTitle: "Časté otázky k AI pro reality",
+        faqTitle: "Časté otázky realitních kanceláří",
         faqs: [
           {
             q: "Nahradí to makléře?",
@@ -1349,7 +1349,7 @@ export const SERVICES: readonly ServiceDef[] = [
         steps: STEPS_EN,
         priceTitle: "Price and timeline",
         priceLines: PRICE_EN,
-        faqTitle: "AI for real estate FAQ",
+        faqTitle: "Real estate FAQ",
         faqs: [
           {
             q: "Does it replace agents?",

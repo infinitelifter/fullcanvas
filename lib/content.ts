@@ -213,7 +213,7 @@ const cs: Content = {
     },
     {
       num: "02",
-      title: "Faktury a doklady",
+      title: "Vytěžování faktur a dokladů",
       body: "Faktury a objednávky přečteme a pošleme rovnou do ERP nebo Pohody. Konec přepisování.",
       note: "Pošlete nám 20 faktur. Do týdne uvidíte, co z nich systém vytáhne. Zdarma.",
     },
@@ -224,12 +224,12 @@ const cs: Content = {
     },
     {
       num: "04",
-      title: "Nabídky a kalkulace",
+      title: "Tvorba cenových nabídek",
       body: "Kalkulace a nabídka za minuty místo hodin. Rychlejší nabídka vyhrává zakázky.",
     },
     {
       num: "05",
-      title: "Hotely, resorty a svatby",
+      title: "AI pro hotely, resorty a svatby",
       body: "Firemní akce, svatby, předrezervace. Host dostane hned kapacitu a termín, koordinátorka ráno jen dokončí nabídku.",
     },
     {
@@ -239,7 +239,7 @@ const cs: Content = {
     },
     {
       num: "07",
-      title: "Znalostní báze s citacemi",
+      title: "AI chatbot nad firemními dokumenty",
       body: "Zeptáte se vlastními slovy, odpověď přijde s odkazem na dokument a stranu. Nevymýšlí si.",
     },
   ],
@@ -484,7 +484,7 @@ const en: Content = {
     },
     {
       num: "02",
-      title: "Invoices and documents",
+      title: "Invoice and document data extraction",
       body: "We read invoices and orders and push them straight into your ERP or Pohoda. No more retyping.",
       note: "Send us 20 invoices. Within a week you'll see what the system extracts. Free.",
     },
@@ -495,12 +495,12 @@ const en: Content = {
     },
     {
       num: "04",
-      title: "Quotes and calculations",
+      title: "AI quote generation",
       body: "Quote and calculation in minutes instead of hours. The faster quote wins the job.",
     },
     {
       num: "05",
-      title: "Hotels, resorts and weddings",
+      title: "AI for hotels, resorts and weddings",
       body: "Corporate events, weddings, provisional bookings. The guest gets capacity and dates right away; the coordinator just finishes the offer in the morning.",
     },
     {
@@ -510,7 +510,7 @@ const en: Content = {
     },
     {
       num: "07",
-      title: "Knowledge base with citations",
+      title: "AI chatbot over company documents",
       body: "Ask in your own words; answers cite the document and page. It doesn’t make things up.",
     },
   ],

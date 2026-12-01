@@ -50,14 +50,14 @@ const HTML_LANG: Record<Locale, string> = { cs: "cs-CZ", en: "en-US" };
 export const PAGE_SEO: Record<string, Record<Locale, { title: string; description: string }>> = {
   home: {
     cs: {
-      title: "Víc zákazníků z poptávek, které už máte | Full Canvas Digital",
+      title: "AI automatizace pro firmy: víc zakázek z poptávek | Full Canvas Digital",
       description:
-        "Odpověď na každou poptávku do minuty, i večer a o víkendu. Termín, orientační cena a připomenutí. Asistent na míru napojený na vaše systémy, lidi nenahrazuje.",
+        "AI automatizace pro firmy: odpověď na každou poptávku do minuty, i večer a o víkendu, s termínem a orientační cenou. Napojená na vaše systémy, lidi nenahrazuje.",
     },
     en: {
-      title: "More customers from the inquiries you already get | Full Canvas Digital",
+      title: "AI automation for companies: more business from your inquiries | Full Canvas Digital",
       description:
-        "Every inquiry answered within a minute, evenings and weekends too. A time slot, a rough price and a reminder. A custom assistant connected to your systems that doesn't replace your people.",
+        "AI automation for companies: every inquiry answered within a minute, evenings and weekends too, with a slot and a rough price. Connected to your systems; it doesn't replace your people.",
     },
   },
   demo: {
@@ -306,10 +306,13 @@ export function siteJsonLd(locale: Locale) {
           "AI for hotels",
           "AI reception for clinics",
           "Automated replies to customer inquiries",
-          "Invoice automation into Pohoda and ERP",
-          "Quote automation",
+          "Invoice data extraction into Pohoda and ERP",
+          "AI quote generation",
+          "AI for wedding venues",
+          "AI for car services and dealerships",
+          "AI for real estate agencies",
           "Business process automation",
-          "AI knowledge base",
+          "AI chatbot for company documents",
         ],
         identifier: {
           "@type": "PropertyValue",

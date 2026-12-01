@@ -17,11 +17,12 @@ export default function Hero({ t, locale }: { t: Content; locale: Locale }) {
         <div className="hero__vignette" />
       </div>
       <div className="container hero__content">
-        <div className="hero__kicker">
-          <span className="hero__kicker-rule" />
-          {t.heroKicker}
-        </div>
+        {/* The kicker is the page's target keyword, so it sits inside the H1. */}
         <h1 className="hero__title">
+          <span className="hero__kicker">
+            <span className="hero__kicker-rule" />
+            {t.heroKicker}
+          </span>{" "}
           {t.heroHeadA} <span className="hero__title-b">{t.heroHeadB}</span>
         </h1>
         <p className="hero__sub">{t.heroSub}</p>

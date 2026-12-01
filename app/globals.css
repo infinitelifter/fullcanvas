@@ -285,6 +285,14 @@ a:hover {
   gap: 12px;
 }
 
+/* Inside the H1 the kicker must stay on its own line and keep its own type. */
+.hero__title .hero__kicker {
+  display: flex;
+  width: fit-content;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
 .hero__kicker-rule {
   width: 26px;
   height: 1px;
