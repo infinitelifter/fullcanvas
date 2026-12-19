@@ -19,7 +19,7 @@ export default function Landing({ locale }: { locale: Locale }) {
       <Trust t={t} />
       <Services t={t} locale={locale} />
       <Approach t={t} />
-      <About t={t} />
+      <About t={t} locale={locale} />
       <DemoShowcase t={t} locale={locale} />
       <Faq label={t.faqLabel} title={t.faqTitle} items={t.faqs} />
       <FinalCta t={t} />
