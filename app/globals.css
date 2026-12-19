@@ -523,6 +523,31 @@ a:hover {
   max-width: 46em;
 }
 
+/* Two columns when the demo frame sits next to the statement. */
+.about__inner--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.about__frame {
+  max-width: 520px;
+  justify-self: end;
+  width: 100%;
+}
+
+@media (max-width: 980px) {
+  .about__inner--split {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .about__frame {
+    justify-self: start;
+  }
+}
+
 .about__head {
   font-weight: 600;
   font-size: clamp(27px, 3.4vw, 34px);
@@ -541,15 +566,8 @@ a:hover {
 
 .price-line {
   border-top: 1px solid var(--hairline);
-}
-
-.price-line__inner {
-  padding-top: 26px;
-  padding-bottom: 26px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  padding-top: 30px;
+  padding-bottom: 38px;
 }
 
 .price-line__label {
@@ -558,17 +576,58 @@ a:hover {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #86828e;
+  margin-bottom: 20px;
+}
+
+.price-line__grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.price-line__cell {
+  border-left: 1px solid var(--hairline-mid);
+  padding-left: 18px;
+}
+
+.price-line__cell dd {
+  margin: 0;
 }
 
 .price-line__item {
   font-size: 15.5px;
+  font-weight: 500;
   color: var(--ink-soft);
+  margin-bottom: 6px;
 }
 
 .price-line__value {
+  display: block;
   color: var(--accent);
   font-family: var(--font-mono), monospace;
-  font-size: 14px;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.price-line__scope {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 24em;
+}
+
+@media (max-width: 980px) {
+  .price-line__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .price-line__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- final CTA + footer ---------- */
@@ -1656,6 +1715,126 @@ button.btn-light {
 }
 
 /* ---------- show the product ---------- */
+/* ---------- demo showcase (homepage) ---------- */
+.showcase {
+  background: var(--tint);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.showcase__inner {
+  padding-top: 100px;
+  padding-bottom: 96px;
+}
+
+.showcase__head {
+  max-width: 40em;
+  margin-bottom: 46px;
+}
+
+.showcase__lead {
+  margin: 18px 0 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.showcase__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px 26px 24px;
+  background: var(--card-bg);
+  border: 1px solid rgba(38, 36, 44, 0.1);
+  border-radius: 16px;
+  color: var(--ink);
+  transition:
+    border-color 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.showcase__cell {
+  height: 100%;
+}
+
+.showcase__card:hover {
+  color: var(--ink);
+  border-color: rgba(124, 45, 70, 0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 50px -30px rgba(124, 45, 70, 0.35);
+}
+
+.showcase__industry {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.showcase__question {
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+}
+
+.showcase__action {
+  margin-top: auto;
+  font-size: 14.5px;
+  color: var(--accent);
+}
+
+.showcase__card:hover .showcase__action {
+  color: var(--accent-hover);
+}
+
+.showcase__foot {
+  margin-top: 30px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.showcase__note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.showcase__all {
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .showcase__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .showcase__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase__inner {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+}
+
 .product {
   background: var(--tint);
   border-bottom: 1px solid var(--hairline);
@@ -2648,9 +2827,19 @@ button.btn-light {
   }
 }
 
+/* Keep the contact CTA visible on mobile; the language switch stays
+   reachable in the menu sheet and the footer. */
 @media (max-width: 560px) {
-  .btn-header {
+  .site-header__inner > .lang-toggle {
     display: none;
+  }
+
+  .site-header__inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .site-header__logo {
+    justify-self: start;
   }
 }
 

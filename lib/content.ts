@@ -1,16 +1,15 @@
+import { price, priceScope } from "@/lib/pricing";
+import type { DemoKey } from "@/lib/demo";
+
 export type Lang = "cs" | "en";
 
 /**
- * Price figures are hidden on the site while the same page is used to sell
- * work beyond the automation ladder, where these numbers don't apply.
- *
- * Nothing is deleted — the figures below stay current in `steps[].price`
- * and `prices`. Flip this to `true` to show them again.
- *
- * Hides: the price line under each step in the approach section, and the
- * indicative price strip under the about section.
+ * Shows the price line under each step in the approach section and the
+ * indicative price strip under the about section. The amounts themselves
+ * live in lib/pricing.ts — the single shared configuration for both
+ * languages — never inline here.
  */
-export const SHOW_PRICING = false;
+export const SHOW_PRICING = true;
 
 export interface Stat {
   /** Count-up target; null means the value is a static string (no animation). */
@@ -40,6 +39,8 @@ export interface Step {
 export interface PriceRow {
   k: string;
   v: string;
+  /** What the entry amount covers — rendered directly under the amount. */
+  scope?: string;
 }
 
 export interface FaqItem {
@@ -111,6 +112,8 @@ export interface SliderCopy {
   goTo: string;
   moreAi: string;
   moreBuild: string;
+  /** Cards without a page of their own: opens the booking form. */
+  moreAsk: string;
   labelAi: string;
   labelBuild: string;
 }
@@ -124,6 +127,26 @@ export interface ProductCopy {
   alt: string;
 }
 
+export interface ShowcaseCard {
+  industry: string;
+  /** One realistic question a visitor could ask that demo. */
+  question: string;
+  /** Specific action label, e.g. "Vyzkoušet objednání do servisu →". */
+  action: string;
+  demo: DemoKey;
+}
+
+export interface ShowcaseCopy {
+  label: string;
+  title: string;
+  lead: string;
+  cards: ShowcaseCard[];
+  note: string;
+  allLabel: string;
+  /** Alt text for the framed catalog screenshot in the About section. */
+  frameAlt: string;
+}
+
 export interface ConsentCopy {
   label: string;
   text: string;
@@ -135,6 +158,8 @@ export interface ConsentCopy {
 export interface Content {
   ctaShort: string;
   ctaPrimary: string;
+  /** Hero primary CTA — project-first wording; opens the same booking form. */
+  heroCta: string;
   heroKicker: string;
   heroHeadA: string;
   heroHeadB: string;
@@ -172,10 +197,12 @@ export interface Content {
   navLabel: string;
   navHome: string;
   navDemo: string;
+  navDev: string;
   nav: NavCopy;
   slider: SliderCopy;
   product: ProductCopy;
   footerTagline: string;
+  showcase: ShowcaseCopy;
   demo: DemoCopy;
   form: FormCopy;
   consent: ConsentCopy;
@@ -184,31 +211,32 @@ export interface Content {
 const cs: Content = {
   ctaShort: "Nezávazná konzultace",
   ctaPrimary: "Nezávazná konzultace",
-  heroKicker: "AI automatizace pro firmy",
-  heroHeadA: "Odpověď do minuty.",
-  heroHeadB: "Víc zakázek, méně ruční práce.",
+  heroCta: "Probrat můj projekt",
+  heroKicker: "Vývoj softwaru a AI automatizace",
+  heroHeadA: "Víc zakázek.",
+  heroHeadB: "Méně ruční práce.",
   heroSub:
-    "Kdo vám napíše v pátek večer, dostane do minuty odpověď s cenou nebo volným termínem, dřív než napíše konkurenci. A opakovaná práce v kanceláři, faktury, nabídky, přepisování mezi systémy, běží sama. Napojíme se na to, co už používáte.",
+    "Vyvíjíme weby a aplikace na míru. Propojíme je s vašimi systémy a pomůžeme vám zvládnout poptávky, nabídky i každodenní administrativu.",
   heroSecondary: "Co automatizujeme ↓",
-  heroDemoLink: "Živá ukázka →",
+  heroDemoLink: "Vyzkoušet ukázky →",
   trustLabel: "Důvěřují nám",
   trustPause: "Zastavit posouvání log",
   trustPlay: "Spustit posouvání log",
   stats: [
-    { value: null, suffix: "", display: "< 1 min", label: "odpověď na poptávku, i v noci" },
+    { value: null, suffix: "", display: "< 1 min", label: "odpověď na běžnou poptávku, i v noci" },
     { value: null, suffix: "", display: "24/7", label: "večery, víkendy, svátky" },
-    { value: null, suffix: "", display: "0×", label: "ruční přepisování faktur" },
+    { value: null, suffix: "", display: "8 min → 6 s", label: "zpracování jedné faktury v ukázce" },
     { value: 30, suffix: " dní", display: "30 dní", label: "od podpisu k ostrému provozu" },
   ],
   servicesLabel: "Co děláme",
-  servicesTitle: "Víc zakázek, méně opakované práce",
+  servicesTitle: "Automatizace procesů a vývoj na míru",
   tabAi: "AI automatizace",
-  tabBuild: "Weby a aplikace",
+  tabBuild: "Vývoj na míru",
   aiServices: [
     {
       num: "01",
       title: "Odpověď na poptávku do minuty",
-      body: "Každý dotaz z e-mailu, webu nebo formuláře dostane hned odpověď s cenou nebo volným termínem, vaším tónem. Vaši lidé řeší jen ty, kdo chtějí koupit.",
+      body: "Běžný dotaz z e-mailu, webu nebo formuláře dostane do minuty odpověď s cenou nebo volným termínem, vaším tónem. Nejasné případy jdou člověku se shrnutím.",
       note: "Pošlete 10–20 starších poptávek. Do týdne uvidíte, jak by na ně systém odpověděl. Zdarma.",
     },
     {
@@ -282,17 +310,17 @@ const cs: Content = {
       num: "02",
       badge: "",
       title: "Pilot",
-      price: "od 60 000 Kč",
+      price: price("automationSetup", "cs"),
       meta: "do 30 dní",
-      body: "Jedna automatizace, jedna pobočka nebo jeden typ poptávek v ostrém provozu. Když rozšíříte, celá částka se započítá.",
+      body: "Jednoduchá automatizace: jeden zdroj, jeden typ poptávek, odpovědi jako koncepty ke schválení. Složitější integrace oceníme zvlášť. Když rozšíříte, celá částka se započítá.",
     },
     {
       num: "03",
       badge: "",
       title: "Provoz",
-      price: "od 4 000 Kč/měs",
+      price: price("automationOps", "cs"),
       meta: "průběžně",
-      body: "Dohled, ladění odpovědí a další automatizace.",
+      body: "Dohled a úpravy v dohodnutém rozsahu. Platí se, jen dokud provoz necháváte na nás; systém můžeme předat i vašim lidem.",
     },
   ],
   approachMicro:
@@ -303,9 +331,26 @@ const cs: Content = {
     "Pevná cena, kterou znáte před podpisem. Polovina na začátku, polovina až po spuštění. Systém běží nad tím, co už používáte, vaši lidé se nemusí učit nic nového. Když se vám to nezaplatí, řekneme to dřív, než utratíte korunu.",
   priceLabel: "Orientačně",
   prices: [
-    { k: "Ukázka", v: "zdarma" },
-    { k: "Pilot", v: "od 60 000 Kč" },
-    { k: "Weby", v: "od 80 000 Kč" },
+    {
+      k: "Webové stránky",
+      v: price("website", "cs"),
+      scope: priceScope("website", "cs"),
+    },
+    {
+      k: "Jednoduchá automatizace",
+      v: price("automationSetup", "cs"),
+      scope: priceScope("automationSetup", "cs"),
+    },
+    {
+      k: "Provoz automatizace",
+      v: price("automationOps", "cs"),
+      scope: priceScope("automationOps", "cs"),
+    },
+    {
+      k: "Aplikace a integrace",
+      v: price("appsIntegrations", "cs"),
+      scope: priceScope("appsIntegrations", "cs"),
+    },
   ],
   faqLabel: "FAQ",
   faqTitle: "Otázky, které slyšíme nejčastěji",
@@ -315,24 +360,32 @@ const cs: Content = {
       a: "Ukázku na vašich datech máte do týdne. Pilot je v ostrém provozu do 30 dní od podpisu.",
     },
     {
+      q: "Co když nechceme automatické odesílání?",
+      a: "Začíná se koncepty: systém odpověď připraví a váš člověk ji odešle. Co může odcházet samo, rozhodujete vy. Výjimky a nejasné dotazy jdou vždy člověku se shrnutím.",
+    },
+    {
       q: "Nemáme čas na projekt.",
       a: "Vaši lidé nám dají dohromady pár hodin: ukážou, jak dnes pracují, a pošlou podklady. Zbytek práce je na nás.",
     },
     {
-      q: "Nechceme robota místo recepce.",
-      a: "Ten ani nestavíme. Systém odpoví hned a připraví podklady, rozhodnutí a osobní kontakt zůstávají vašim lidem. Ti mají víc času na hosty a zákazníky, kteří chtějí koupit.",
+      q: "Musíme kvůli tomu měnit stávající systém?",
+      a: "Ne. Nejdřív projdeme, jaká rozhraní a přístupy vaše systémy nabízejí, a napojíme se na ně. Kde přímé napojení není, domluvíme ruční mezikrok, třeba import, který účetní zná.",
     },
     {
       q: "AI si přece vymýšlí.",
       a: "Odpovídá jen z vašich ceníků, kalendáře a dokumentů, u interních dotazů s odkazem na zdroj. Když odpověď nezná, předá to člověku se shrnutím.",
     },
     {
-      q: "Co bude s našimi daty?",
-      a: "Data zůstávají vaše. Řešení běží na účtech, které vlastníte, ve vaší infrastruktuře nebo v EU cloudu. My dodáváme aplikaci a údržbu.",
+      q: "Jak budete pracovat s našimi daty?",
+      a: "Začínáme na smyšlených nebo anonymizovaných datech. Než se napojí ostrá data, písemně se dohodneme, kdo má přístup, přes které poskytovatele řešení běží, jak dlouho se data drží a kdy se mažou. Běží na účtech, které vlastníte, ve vaší infrastruktuře nebo v EU cloudu.",
     },
     {
-      q: "Jak poznáme, že to bude fungovat?",
-      a: "Pošlete nám 10–20 starších poptávek nebo 20 skutečných faktur. Do týdne uvidíte, co by s nimi systém udělal. Zdarma, bez závazku. Když to u vás nedává smysl, řekneme to.",
+      q: "Jak poznáme, že se investice vyplatí?",
+      a: "Před pilotem si na jedné metrice změříme výchozí stav, třeba kolik poptávek zůstane večer bez odpovědi nebo kolik minut trvá jedna nabídka. Pilot se vyhodnotí proti ní. Když čísla nevyjdou, pilot skončí a nic dalšího neplatíte. Začít můžete ukázkou zdarma na vašich datech.",
+    },
+    {
+      q: "Co když se rozsah změní?",
+      a: "Rozsah a cena jsou dohodnuté písemně předem. Co je nad rámec, nejdřív oceníme a vy schválíte. Po spuštění se o systém stará buď náš měsíční dohled, nebo ho i s dokumentací předáme vašim lidem.",
     },
   ],
   finalLabel: "Kontakt",
@@ -342,7 +395,8 @@ const cs: Content = {
   footer: "© 2026 FULL CANVAS DIGITAL · IČO 06762336",
   navLabel: "Navigace",
   navHome: "Úvod",
-  navDemo: "Živá ukázka",
+  navDemo: "Živé ukázky",
+  navDev: "Vývoj na míru",
   nav: {
     menuOpen: "Otevřít menu",
     menuClose: "Zavřít menu",
@@ -358,9 +412,10 @@ const cs: Content = {
     next: "Další služba",
     goTo: "Přejít na službu",
     moreAi: "Více o službě →",
-    moreBuild: "Popsat projekt →",
+    moreBuild: "Více o vývoji na míru →",
+    moreAsk: "Popsat projekt →",
     labelAi: "AI automatizace",
-    labelBuild: "Weby a aplikace",
+    labelBuild: "Vývoj na míru",
   },
   product: {
     label: "Živá ukázka",
@@ -370,7 +425,41 @@ const cs: Content = {
     cta: "Vyzkoušet živou ukázku →",
     alt: "Aplikace Recepce: formulář pacienta vlevo, vpravo přehled kroků, které systém udělal, včetně odpovědi se třemi termíny",
   },
-  footerTagline: "Odpověď na každou poptávku do minuty. Faktury, nabídky a interní procesy bez ručního přepisování.",
+  footerTagline: "Weby a aplikace na míru, napojené na vaše systémy. Běžné poptávky zodpovězené do minuty, faktury a nabídky bez přepisování.",
+  showcase: {
+    label: "Živé ukázky",
+    title: "Vyzkoušejte si, jak by to fungovalo u vás",
+    lead: "Vyberte obor, napište dotaz jako zákazník a sledujte, co asistent udělá.",
+    cards: [
+      {
+        industry: "Autoservis",
+        question: "„Svítí mi kontrolka motoru, kdy se k vám vejdu?“",
+        action: "Vyzkoušet objednání do servisu →",
+        demo: "autoservis",
+      },
+      {
+        industry: "Hotel",
+        question: "„Máte příští víkend volný pokoj pro dva se snídaní?“",
+        action: "Vyzkoušet rezervaci pobytu →",
+        demo: "hotel",
+      },
+      {
+        industry: "Klinika",
+        question: "„Potřebuju přeobjednat dentální hygienu na příští týden.“",
+        action: "Vyzkoušet objednání pacienta →",
+        demo: "klinika",
+      },
+      {
+        industry: "Reality",
+        question: "„Chci nacenit byt 3+kk před prodejem.“",
+        action: "Vyzkoušet poptávku prodeje →",
+        demo: "reality",
+      },
+    ],
+    note: "Ukázky běží na smyšlených firmách a modelových datech. Žádná zpráva se neodešle.",
+    allLabel: "Všechny ukázky →",
+    frameAlt: "Katalog živých ukázek: výběr oboru a čtyři kroky, jak asistent zpracuje poptávku",
+  },
   demo: {
     eyebrow: "RECEPCE · ŽIVÁ UKÁZKA",
     headPre: "Dotaz zodpovězený",
@@ -455,31 +544,32 @@ const cs: Content = {
 const en: Content = {
   ctaShort: "Free consultation",
   ctaPrimary: "Free consultation",
-  heroKicker: "AI automation for companies",
-  heroHeadA: "Answered within a minute.",
-  heroHeadB: "More business, less manual work.",
+  heroCta: "Discuss my project",
+  heroKicker: "Software development & AI automation",
+  heroHeadA: "More business.",
+  heroHeadB: "Less manual work.",
   heroSub:
-    "Whoever writes to you on a Friday evening gets a reply with a price or a free slot within a minute, before they write to a competitor. And the repetitive office work, invoices, quotes, retyping between systems, runs on its own. It plugs into what you already use.",
+    "We build custom websites and applications, connect them to the systems you already use, and help you handle inquiries, quotes and day-to-day admin.",
   heroSecondary: "What we automate ↓",
-  heroDemoLink: "Live demo →",
+  heroDemoLink: "Try the demos →",
   trustLabel: "Trusted by",
   trustPause: "Pause the logo scroll",
   trustPlay: "Play the logo scroll",
   stats: [
-    { value: null, suffix: "", display: "< 1 min", label: "reply to an inquiry, even at night" },
+    { value: null, suffix: "", display: "< 1 min", label: "reply to a routine inquiry, even at night" },
     { value: null, suffix: "", display: "24/7", label: "evenings, weekends, holidays" },
-    { value: null, suffix: "", display: "0×", label: "retyping invoices by hand" },
+    { value: null, suffix: "", display: "8 min → 6 s", label: "processing one invoice in the demo" },
     { value: 30, suffix: " days", display: "30 days", label: "from signature to live" },
   ],
   servicesLabel: "What we do",
-  servicesTitle: "More business, less repetitive work",
+  servicesTitle: "Process automation and custom development",
   tabAi: "AI automation",
-  tabBuild: "Web & apps",
+  tabBuild: "Custom development",
   aiServices: [
     {
       num: "01",
       title: "Inquiries answered within a minute",
-      body: "Every email, web or form inquiry gets an instant reply with a price or a free slot, in your tone. Your people only handle the ones ready to buy.",
+      body: "A routine email, web or form inquiry gets a reply with a price or a free slot within a minute, in your tone. Unclear cases go to a person with a summary.",
       note: "Send us 10–20 past inquiries. Within a week you'll see how the system would have answered them. Free.",
     },
     {
@@ -553,17 +643,17 @@ const en: Content = {
       num: "02",
       badge: "",
       title: "Pilot",
-      price: "from 60,000 CZK",
+      price: price("automationSetup", "en"),
       meta: "within 30 days",
-      body: "One automation, one branch or one type of inquiry, live. If you roll it out further, the full amount is credited.",
+      body: "A starter automation: one source, one type of inquiry, replies as drafts for approval. Complex integrations are priced separately. If you roll it out further, the full amount is credited.",
     },
     {
       num: "03",
       badge: "",
       title: "Operation",
-      price: "from 4,000 CZK/mo",
+      price: price("automationOps", "en"),
       meta: "ongoing",
-      body: "Monitoring, tuning the replies, and further automations.",
+      body: "Monitoring and adjustments within the agreed scope. Paid only while we run it for you; we can also hand the system over to your team.",
     },
   ],
   approachMicro:
@@ -574,9 +664,26 @@ const en: Content = {
     "A fixed price you know before you sign. Half up front, half once it's live. It runs on top of what you already use; your people don't have to learn anything new. If it won't pay off, we say so before you spend a crown.",
   priceLabel: "Indicative",
   prices: [
-    { k: "Preview", v: "free" },
-    { k: "Pilot", v: "from 60,000 CZK" },
-    { k: "Websites", v: "from 80,000 CZK" },
+    {
+      k: "Websites",
+      v: price("website", "en"),
+      scope: priceScope("website", "en"),
+    },
+    {
+      k: "Starter automation",
+      v: price("automationSetup", "en"),
+      scope: priceScope("automationSetup", "en"),
+    },
+    {
+      k: "Automation operation",
+      v: price("automationOps", "en"),
+      scope: priceScope("automationOps", "en"),
+    },
+    {
+      k: "Applications & integrations",
+      v: price("appsIntegrations", "en"),
+      scope: priceScope("appsIntegrations", "en"),
+    },
   ],
   faqLabel: "FAQ",
   faqTitle: "What clients ask most",
@@ -586,24 +693,32 @@ const en: Content = {
       a: "You get a preview on your own data within a week. A pilot is live within 30 days of signing.",
     },
     {
+      q: "What if we don't want automatic sending?",
+      a: "It starts with drafts: the system prepares the reply and a person on your team sends it. You decide what may go out on its own. Exceptions and unclear requests always go to a person with a summary.",
+    },
+    {
       q: "We don’t have time for a project.",
       a: "Your people give us a few hours in total: they show how they work today and send the material. The rest of the work is ours.",
     },
     {
-      q: "We don't want a robot instead of a receptionist.",
-      a: "We don't build one. The system replies instantly and prepares the details; decisions and the personal touch stay with your people, who get more time for guests and customers ready to buy.",
+      q: "Do we have to change our current system?",
+      a: "No. We first check what interfaces and permissions your systems offer and connect to those. Where a direct integration isn't available, we agree a manual fallback, such as an import your accountant already knows.",
     },
     {
       q: "AI just makes things up.",
       a: "It answers only from your price lists, calendar and documents, with a source for internal questions. When it doesn't know, it hands it to a person with a summary.",
     },
     {
-      q: "What happens to our data?",
-      a: "Your data stays yours. It runs on accounts you own, on your infrastructure or in an EU cloud. We provide the application and maintenance.",
+      q: "How will you work with our data?",
+      a: "We start with fictional or anonymized inputs. Before any production data is connected, we agree in writing who has access, which providers the solution runs on, how long data is kept and when it is deleted. It runs on accounts you own, on your infrastructure or in an EU cloud.",
     },
     {
-      q: "How do we know it will work?",
-      a: "Send us 10–20 past inquiries or 20 real invoices. Within a week you'll see what the system would do with them. Free, no commitment. If it doesn't make sense for you, we'll say so.",
+      q: "How do we know the investment pays off?",
+      a: "Before the pilot we measure a baseline on one agreed metric, such as inquiries still unanswered at closing time or minutes per quotation. The pilot is judged against it. If the numbers don't come out, the pilot ends and you pay nothing more. You can start with a free preview on your own data.",
+    },
+    {
+      q: "What if the scope changes?",
+      a: "Scope and price are agreed in writing up front. Anything beyond it is quoted first and goes ahead only with your approval. After launch, the system is either covered by our monthly operation or handed over to your team with documentation.",
     },
   ],
   finalLabel: "Contact",
@@ -613,7 +728,8 @@ const en: Content = {
   footer: "© 2026 FULL CANVAS DIGITAL · REG. NO. 06762336",
   navLabel: "Navigation",
   navHome: "Home",
-  navDemo: "Live demo",
+  navDemo: "Live demos",
+  navDev: "Custom development",
   nav: {
     menuOpen: "Open menu",
     menuClose: "Close menu",
@@ -629,9 +745,10 @@ const en: Content = {
     next: "Next service",
     goTo: "Go to service",
     moreAi: "More about this service →",
-    moreBuild: "Describe your project →",
+    moreBuild: "More about custom development →",
+    moreAsk: "Describe your project →",
     labelAi: "AI automation",
-    labelBuild: "Web & apps",
+    labelBuild: "Custom development",
   },
   product: {
     label: "Live demo",
@@ -641,7 +758,41 @@ const en: Content = {
     cta: "Try the live demo →",
     alt: "The Recepce app: a patient form on the left, on the right the steps the system took, including a reply with three slots",
   },
-  footerTagline: "Every inquiry answered within a minute. Invoices, quotes and internal processes without retyping.",
+  footerTagline: "Custom websites and applications, connected to your systems. Routine inquiries answered within a minute; invoices and quotes without retyping.",
+  showcase: {
+    label: "Live demos",
+    title: "Try how it would work for you",
+    lead: "Pick an industry, write as a customer would, and watch what the assistant does.",
+    cards: [
+      {
+        industry: "Car service",
+        question: "“My engine light is on — when can you fit me in?”",
+        action: "Try booking a service →",
+        demo: "autoservis",
+      },
+      {
+        industry: "Hotel",
+        question: "“Do you have a room for two with breakfast next weekend?”",
+        action: "Try booking a stay →",
+        demo: "hotel",
+      },
+      {
+        industry: "Clinic",
+        question: "“I need to move my dental hygiene appointment to next week.”",
+        action: "Try booking a patient →",
+        demo: "klinika",
+      },
+      {
+        industry: "Real estate",
+        question: "“I'd like a price estimate for my flat before selling.”",
+        action: "Try a sale inquiry →",
+        demo: "reality",
+      },
+    ],
+    note: "The demos run on fictional companies and model data. No message is ever sent.",
+    allLabel: "All demos →",
+    frameAlt: "The live-demo catalog: pick an industry and see the four steps the assistant takes with an inquiry",
+  },
   demo: {
     eyebrow: "RECEPTION · LIVE DEMO",
     headPre: "Answered",

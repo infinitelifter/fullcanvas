@@ -81,7 +81,8 @@ export default function Services({ t, locale }: { t: Content; locale: Locale }) 
   };
 
   const hrefFor = (i: number): string | null => {
-    if (tab !== "ai") return null;
+    // Every development card leads to the custom-development page.
+    if (tab !== "ai") return pathFor("dev", locale);
     const key = AI_LINKS[i];
     if (!key) return null;
     return SERVICE_ROUTES.some((r) => r.key === key) ? pathFor(key, locale) : null;
@@ -174,7 +175,7 @@ export default function Services({ t, locale }: { t: Content; locale: Locale }) 
                     {card.note && <p className="scard__note">{card.note}</p>}
                     {href ? (
                       <Link href={href} className="scard__more" tabIndex={on ? 0 : -1} onClick={(e) => { if (!on) e.preventDefault(); }}>
-                        {t.slider.moreAi}
+                        {tab === "ai" ? t.slider.moreAi : t.slider.moreBuild}
                       </Link>
                     ) : (
                       <button
@@ -187,7 +188,7 @@ export default function Services({ t, locale }: { t: Content; locale: Locale }) 
                           else go(i);
                         }}
                       >
-                        {t.slider.moreBuild}
+                        {t.slider.moreAsk}
                       </button>
                     )}
                   </article>

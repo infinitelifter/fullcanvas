@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/routes";
+import { price } from "@/lib/pricing";
 
 /**
  * One entry per service page, in both languages. The template in
@@ -33,6 +34,14 @@ export interface ComparisonTable {
 export interface ServiceCopy {
   /** Short name for nav, footer, related links. */
   nav: string;
+  /** Optional overrides for the template's section labels/headings (the
+   *  automation default labels read oddly on the development page). */
+  problemLabel?: string;
+  automateLabel?: string;
+  stepsLabel?: string;
+  exampleLabel?: string;
+  /** Prefills the booking form's message when opened from this page. */
+  formTopic?: string;
   /** <title>; "| Full Canvas Digital" is appended by lib/seo. */
   title: string;
   description: string;
@@ -122,6 +131,206 @@ const PRICE_EN = [
 ];
 
 export const SERVICES: readonly ServiceDef[] = [
+  /* ------------------------------------------------------------ dev */
+  {
+    key: "dev",
+    serviceType: "Custom software development",
+    copy: {
+      cs: {
+        nav: "Vývoj na míru",
+        title: "Vývoj softwaru na míru: weby, aplikace a integrace",
+        description:
+          "Vývoj softwaru na míru: weby, webové aplikace, integrace a interní systémy. Seniorní tým, rozsah a cena písemně předem, první funkční verze dřív díky AI u prototypů.",
+        eyebrow: "Vývoj na míru",
+        h1Pre: "Software na míru,",
+        h1Em: "od prvního návrhu po provoz.",
+        lead: "Stavíme weby, aplikace a integrace na míru a dovedeme je do provozu. Architekturu navrhují seniorní vývojáři; AI nám zkracuje cestu k první funkční verzi. Rozsah a cenu znáte písemně předem.",
+        tldr: [
+          { k: "Pro koho", v: "Firmy, které potřebují web, aplikaci nebo propojit systémy — a tým, který dodá celek." },
+          { k: "Co dodáváme", v: "Weby a e-shopy, zákaznické portály, interní aplikace, integrace a API, rozvoj stávajícího softwaru." },
+          { k: "Jak se platí", v: "Pevně oceněný celek, vymezený sprint, nebo průběžná technická správa. Vždy písemný rozsah předem." },
+          { k: "Za jak dlouho", v: "První funkční milník domluvíme před startem; u menších webů jde o týdny, podle rozsahu." },
+        ],
+        ctaSecondary: "Probrat vývoj na míru →",
+        formTopic: "Mám zájem o vývoj na míru. ",
+        problemLabel: "Kdy se ozvat",
+        problemTitle: "Kdy dává smysl zavolat",
+        problem: [
+          "Typicky přicházíte, když předchozí dodavatel práci nedokončil, web je zastaralý a přestal nosit poptávky, lidé přepisují stejná data do dvou systémů, nebo spolu vaše systémy nemluví.",
+          "Projdeme, co máte, a na rovinu řekneme, co dává smysl: dokončit a rozvíjet stávající, nebo postavit novou verzi. Obě cesty mají písemný rozsah a cenu předem.",
+        ],
+        automateLabel: "Co stavíme",
+        automateTitle: "Od webu po integrace: co dodáváme",
+        inputsTitle: "Weby a aplikace",
+        inputs: [
+          "Webové stránky a e-shopy",
+          "Zákaznické portály",
+          "Interní aplikace a nástroje",
+          "Rozvoj a úpravy stávajícího softwaru",
+        ],
+        outputsTitle: "Napojení a provoz",
+        outputs: [
+          "Integrace a API mezi systémy",
+          "Posílení vašeho produktového týmu",
+          "Průběžná údržba a technická správa",
+          "Měření a vyhodnocení po spuštění",
+        ],
+        integrations:
+          "Modelový příklad výsledku: poptávka z webu se sama založí jako zakázka v interním systému, bez přepisování. U vás vyjdeme z toho, jaká rozhraní vaše systémy nabízejí.",
+        stepsLabel: "Spolupráce",
+        stepsTitle: "Tři způsoby spolupráce",
+        steps: [
+          {
+            num: "01",
+            title: "Pevně oceněný celek",
+            body: "Web nebo aplikace s jasným zadáním. Rozsah, cena a termín písemně předem; platí se po milnících a poslední část až po předání.",
+          },
+          {
+            num: "02",
+            title: "Vymezený sprint",
+            body: "Dva až čtyři týdny práce na odsouhlaseném cíli. Hodí se na první verzi, prototyp nebo dokončení rozdělané dodávky.",
+          },
+          {
+            num: "03",
+            title: "Průběžná správa",
+            body: "Technické vlastnictví vašeho systému: údržba, rozvoj a dohled v měsíčním paušálu s dohodnutým rozsahem.",
+          },
+        ],
+        priceTitle: "Cena, milníky a předání",
+        priceLines: [
+          `Webové stránky: ${price("website", "cs")}. V ceně firemní prezentace s poptávkovým formulářem; e-shopy a portály podle rozsahu.`,
+          `Aplikace a integrace: ${price("appsIntegrations", "cs")}, písemně po úvodní konzultaci.`,
+          "První funkční milník domluvíme před startem; přebíráte podle předem dohodnutých akceptačních kritérií.",
+          "Po předání dostanete repozitář, přístupy a dokumentaci. Další rozvoj jde přes náš měsíční dohled, nebo si ho převezme váš tým.",
+        ],
+        exampleLabel: "Jak pracujeme",
+        example: {
+          title: "Zkušený tým, kratší cesta k první verzi",
+          body: "AI využíváme při přípravě prototypů, psaní opakujících se částí kódu a návrhu testů. Architekturu navrhují seniorní vývojáři, kteří každou změnu kontrolují a ověřují. Díky tomu můžeme první funkční verzi dodat dřív a udržet rozpočet rozumný: pracujete přímo s vývojáři, bez předávání mezi odděleními, v malých milnících, které průběžně vidíte. Klientská data do veřejných AI služeb nedáváme.",
+        },
+        faqTitle: "Časté otázky k vývoji",
+        faqs: [
+          {
+            q: "Převezmete rozdělaný projekt po jiném dodavateli?",
+            a: "Ano. Začne to krátkou revizí kódu a přístupů, pak dostanete písemný návrh: co dokončit, co přepsat a za kolik.",
+          },
+          {
+            q: "Jak při vývoji využíváte AI?",
+            a: "Na prototypy, opakující se části kódu a návrh testů. Architekturu a kontrolu změn drží seniorní vývojáři. Klientská data do veřejných AI služeb nedáváme.",
+          },
+          {
+            q: "Komu patří kód?",
+            a: "Vám. Předáváme repozitář, přístupy a dokumentaci; nic nezůstává zamčené u nás.",
+          },
+          {
+            q: "Kdo se o systém stará po spuštění?",
+            a: "Podle dohody: buď průběžná správa u nás v měsíčním paušálu, nebo předání vašemu týmu se zaškolením a dokumentací.",
+          },
+        ],
+        summaryTitle: "Popište, co potřebujete. Řekneme jak a za kolik.",
+        summary:
+          "Patnáct minut stačí na první odhad rozsahu a ceny. Konzultace je nezávazná a cenu dostanete písemně.",
+        related: ["comparison", "invoices", "demo"],
+      },
+      en: {
+        nav: "Custom development",
+        title: "Custom software development: websites, apps and integrations",
+        description:
+          "Custom software development: websites, web applications, integrations and internal systems. A senior team, scope and price agreed in writing, a faster first version thanks to AI-assisted prototyping.",
+        eyebrow: "Custom development",
+        h1Pre: "Custom software,",
+        h1Em: "from first design to production.",
+        lead: "We build custom websites, applications and integrations and take them all the way to production. Senior developers design the architecture; AI shortens the path to the first working version. You know the scope and price in writing before we start.",
+        tldr: [
+          { k: "For whom", v: "Companies that need a website, an application or systems connected — and a team that delivers the whole thing." },
+          { k: "What we deliver", v: "Websites and e-shops, customer portals, internal applications, integrations and APIs, work on existing software." },
+          { k: "How you pay", v: "A fixed-price deliverable, a defined sprint, or ongoing technical ownership. Always a written scope up front." },
+          { k: "How long", v: "The first working milestone is agreed before we start; smaller websites take weeks, depending on scope." },
+        ],
+        ctaSecondary: "Discuss custom development →",
+        formTopic: "I'm interested in custom development. ",
+        problemLabel: "When to call",
+        problemTitle: "When it makes sense to get in touch",
+        problem: [
+          "Typically you come to us when a previous supplier didn't finish the job, the website is outdated and stopped bringing inquiries, people retype the same data into two systems, or your systems don't talk to each other.",
+          "We review what you have and tell you straight what makes sense: finish and build on the existing system, or build a new version. Either way, the scope and price are in writing before we start.",
+        ],
+        automateLabel: "What we build",
+        automateTitle: "From websites to integrations: what we deliver",
+        inputsTitle: "Websites & applications",
+        inputs: [
+          "Websites and e-shops",
+          "Customer portals",
+          "Internal applications and tools",
+          "Improving and extending existing software",
+        ],
+        outputsTitle: "Connections & operation",
+        outputs: [
+          "Integrations and APIs between systems",
+          "Extra capacity for your product team",
+          "Ongoing maintenance and technical ownership",
+          "Measurement and review after launch",
+        ],
+        integrations:
+          "A model example of the outcome: a website enquiry becomes a tracked job in your internal system without retyping. For you, we start from the interfaces your systems actually offer.",
+        stepsLabel: "Working together",
+        stepsTitle: "Three ways to work with us",
+        steps: [
+          {
+            num: "01",
+            title: "Fixed-price deliverable",
+            body: "A website or application with a clear brief. Scope, price and deadline in writing up front; paid by milestones, the last part only after handover.",
+          },
+          {
+            num: "02",
+            title: "Defined sprint",
+            body: "Two to four weeks of work towards an agreed goal. A good fit for a first version, a prototype, or finishing a stalled delivery.",
+          },
+          {
+            num: "03",
+            title: "Ongoing ownership",
+            body: "Technical ownership of your system: maintenance, development and monitoring on a monthly fee with an agreed scope.",
+          },
+        ],
+        priceTitle: "Price, milestones and handover",
+        priceLines: [
+          `Websites: ${price("website", "en")}. The entry price covers a company site with an enquiry form; e-shops and portals are priced by scope.`,
+          `Applications and integrations: ${price("appsIntegrations", "en")}, in writing after the first consultation.`,
+          "The first working milestone is agreed before we start; you accept against acceptance criteria agreed up front.",
+          "After handover you get the repository, the accounts and the documentation. Further development runs through our monthly operation, or your team takes over.",
+        ],
+        exampleLabel: "How we work",
+        example: {
+          title: "A senior team, a shorter path to the first version",
+          body: "We use AI for prototypes, repetitive parts of the code and test design. Senior developers design the architecture and review and verify every change. That lets us deliver the first working version sooner and keep the budget sensible: you work directly with the engineers, with no handovers between departments, in small milestones you see as they land. Client data never goes into public AI services.",
+        },
+        faqTitle: "Common questions about development",
+        faqs: [
+          {
+            q: "Will you take over a half-finished project from another supplier?",
+            a: "Yes. It starts with a short review of the code and the accounts; you then get a written proposal: what to finish, what to rewrite and at what price.",
+          },
+          {
+            q: "How do you use AI in development?",
+            a: "For prototypes, repetitive parts of the code and test design. Senior developers own the architecture and review every change. Client data never goes into public AI services.",
+          },
+          {
+            q: "Who owns the code?",
+            a: "You do. We hand over the repository, the accounts and the documentation; nothing stays locked with us.",
+          },
+          {
+            q: "Who looks after the system once it's live?",
+            a: "As agreed: either ongoing operation with us on a monthly fee, or a handover to your team with training and documentation.",
+          },
+        ],
+        summaryTitle: "Describe what you need. We'll say how, and at what price.",
+        summary:
+          "Fifteen minutes is enough for a first estimate of scope and price. The consultation is free of commitment and the price comes in writing.",
+        related: ["comparison", "invoices", "demo"],
+      },
+    },
+  },
+
   /* ------------------------------------------------------------ invoices */
   {
     key: "invoices",

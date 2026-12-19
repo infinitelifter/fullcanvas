@@ -27,6 +27,13 @@ export interface RouteDef {
  */
 export const SERVICE_ROUTES: readonly RouteDef[] = [
   {
+    key: "dev",
+    group: "services",
+    paths: { cs: "/vyvoj-softwaru", en: "/en/custom-software-development" },
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
     key: "invoices",
     group: "services",
     paths: { cs: "/vytezovani-faktur", en: "/en/invoice-data-extraction" },

@@ -27,11 +27,14 @@ export default function BookingModal({
   onClose,
   t,
   lang,
+  topic,
 }: {
   open: boolean;
   onClose: () => void;
   t: Content;
   lang: Lang;
+  /** Optional prefill for the message field (service preselection). */
+  topic?: string;
 }) {
   const f = t.form;
   const uid = useId();
@@ -63,6 +66,13 @@ export default function BookingModal({
     if (open) restoreFocusRef.current = document.activeElement as HTMLElement;
     if (open) track("booking_open");
   }, [open]);
+
+  // Service preselection: prefill the message, but never overwrite what the
+  // visitor already typed.
+  useEffect(() => {
+    if (!open || !topic) return;
+    setValues((v) => (v.message ? v : { ...v, message: topic }));
+  }, [open, topic]);
 
   // Lock background scroll without the layout shifting as the scrollbar goes.
   useEffect(() => {

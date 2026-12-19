@@ -8,7 +8,7 @@ import Reveal from "@/components/reveal";
 import Faq from "@/components/sections/faq";
 import FinalCta from "@/components/sections/final-cta";
 import { BookButton } from "@/components/booking";
-import { demoHref } from "@/lib/demo";
+import { serviceDemoHref } from "@/lib/demo";
 
 /** Industry pages whose secondary button opens the live demo instead of the booking form. */
 const DEMO_CTA_PAGES = ["hotels", "weddings", "clinics", "car", "realestate"];
@@ -52,14 +52,14 @@ export default function ServicePage({ serviceKey, locale }: { serviceKey: string
           </h1>
           <p className="hero__sub">{c.lead}</p>
           <div className="hero__actions">
-            <BookButton className="btn-primary">{t.ctaPrimary}</BookButton>
+            <BookButton className="btn-primary" topic={c.formTopic}>{t.ctaPrimary}</BookButton>
             {c.ctaSecondary &&
               (DEMO_CTA_PAGES.includes(serviceKey) ? (
-                <a href={demoHref(locale)} target="_blank" rel="noopener" className="hero__secondary hero__secondary--demo">
+                <a href={serviceDemoHref(serviceKey, locale)} target="_blank" rel="noopener" className="hero__secondary hero__secondary--demo">
                   {c.ctaSecondary}
                 </a>
               ) : (
-                <BookButton className="hero__secondary hero__secondary--btn">{c.ctaSecondary}</BookButton>
+                <BookButton className="hero__secondary hero__secondary--btn" topic={c.formTopic}>{c.ctaSecondary}</BookButton>
               ))}
           </div>
           <dl className="tldr">
@@ -76,7 +76,7 @@ export default function ServicePage({ serviceKey, locale }: { serviceKey: string
       <section className="svc svc--problem">
         <div className="container svc__two">
           <Reveal>
-            <div className="mono-label">{locale === "cs" ? "Problém" : "The problem"}</div>
+            <div className="mono-label">{c.problemLabel ?? (locale === "cs" ? "Problém" : "The problem")}</div>
             <h2 className="section-title section-title--sm">{c.problemTitle}</h2>
           </Reveal>
           <Reveal className="svc__prose">
@@ -90,7 +90,7 @@ export default function ServicePage({ serviceKey, locale }: { serviceKey: string
       <section className="svc svc--tint">
         <div className="container">
           <Reveal className="svc__head">
-            <div className="mono-label">{locale === "cs" ? "Co automatizujeme" : "What we automate"}</div>
+            <div className="mono-label">{c.automateLabel ?? (locale === "cs" ? "Co automatizujeme" : "What we automate")}</div>
             <h2 className="section-title section-title--sm">{c.automateTitle}</h2>
           </Reveal>
           <div className="svc__cards">
@@ -198,7 +198,7 @@ export default function ServicePage({ serviceKey, locale }: { serviceKey: string
       <section className="approach">
         <div className="container approach__inner">
           <Reveal className="approach__head">
-            <div className="mono-label on-dark">{locale === "cs" ? "Jak to funguje" : "How it works"}</div>
+            <div className="mono-label on-dark">{c.stepsLabel ?? (locale === "cs" ? "Jak to funguje" : "How it works")}</div>
             <h2 className="section-title">{c.stepsTitle}</h2>
           </Reveal>
           <div className="approach__grid">
@@ -229,7 +229,7 @@ export default function ServicePage({ serviceKey, locale }: { serviceKey: string
         <section className="svc">
           <div className="container svc__two">
             <Reveal>
-              <div className="mono-label">{locale === "cs" ? "Příklad" : "Example"}</div>
+              <div className="mono-label">{c.exampleLabel ?? (locale === "cs" ? "Příklad" : "Example")}</div>
               <h2 className="section-title section-title--sm">{c.example.title}</h2>
             </Reveal>
             <Reveal className="svc__prose">
