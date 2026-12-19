@@ -143,6 +143,8 @@ export interface ShowcaseCopy {
   cards: ShowcaseCard[];
   note: string;
   allLabel: string;
+  /** Alt text for the framed catalog screenshot in the About section. */
+  frameAlt: string;
 }
 
 export interface ConsentCopy {
@@ -456,6 +458,7 @@ const cs: Content = {
     ],
     note: "Ukázky běží na smyšlených firmách a modelových datech. Žádná zpráva se neodešle.",
     allLabel: "Všechny ukázky →",
+    frameAlt: "Katalog živých ukázek: výběr oboru a čtyři kroky, jak asistent zpracuje poptávku",
   },
   demo: {
     eyebrow: "RECEPCE · ŽIVÁ UKÁZKA",
@@ -788,6 +791,7 @@ const en: Content = {
     ],
     note: "The demos run on fictional companies and model data. No message is ever sent.",
     allLabel: "All demos →",
+    frameAlt: "The live-demo catalog: pick an industry and see the four steps the assistant takes with an inquiry",
   },
   demo: {
     eyebrow: "RECEPTION · LIVE DEMO",

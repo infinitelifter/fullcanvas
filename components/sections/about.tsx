@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/routes";
 import { demosHubHref } from "@/lib/demo";
 import Reveal from "@/components/reveal";
 import CropMarks from "@/components/crop-marks";
-import screenshot from "@/public/recepce-demo-screenshot.jpg";
+import screenshot from "@/public/demos-catalog-screenshot.jpg";
 
 export default function About({ t, locale }: { t: Content; locale: Locale }) {
   return (
@@ -28,7 +28,7 @@ export default function About({ t, locale }: { t: Content; locale: Locale }) {
               <span className="browser__url">demo.fullcanvas.cz</span>
             </div>
             <a href={demosHubHref(locale)} target="_blank" rel="noopener" aria-label={t.showcase.allLabel}>
-              <Image src={screenshot} alt={t.product.alt} sizes="(max-width: 980px) 100vw, 520px" className="browser__img" placeholder="blur" />
+              <Image src={screenshot} alt={t.showcase.frameAlt} sizes="(max-width: 980px) 100vw, 520px" className="browser__img" placeholder="blur" />
             </a>
           </div>
         </Reveal>
