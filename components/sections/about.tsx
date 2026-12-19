@@ -16,13 +16,19 @@ export default function About({ t }: { t: Content }) {
       </div>
       {SHOW_PRICING && (
         <div className="price-line">
-          <div className="container price-line__inner">
-            <span className="price-line__label">{t.priceLabel}</span>
-            {t.prices.map((price) => (
-              <span key={price.k} className="price-line__item">
-                {price.k} <span className="price-line__value">{price.v}</span>
-              </span>
-            ))}
+          <div className="container">
+            <div className="price-line__label">{t.priceLabel}</div>
+            <dl className="price-line__grid">
+              {t.prices.map((price) => (
+                <div key={price.k} className="price-line__cell">
+                  <dt className="price-line__item">{price.k}</dt>
+                  <dd>
+                    <span className="price-line__value">{price.v}</span>
+                    {price.scope && <span className="price-line__scope">{price.scope}</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       )}

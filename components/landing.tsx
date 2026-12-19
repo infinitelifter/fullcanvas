@@ -6,7 +6,7 @@ import Trust from "@/components/sections/trust";
 import Services from "@/components/sections/services";
 import Approach from "@/components/sections/approach";
 import About from "@/components/sections/about";
-import ShowProduct from "@/components/sections/show-product";
+import DemoShowcase from "@/components/sections/demo-showcase";
 import Faq from "@/components/sections/faq";
 import FinalCta from "@/components/sections/final-cta";
 
@@ -20,7 +20,7 @@ export default function Landing({ locale }: { locale: Locale }) {
       <Services t={t} locale={locale} />
       <Approach t={t} />
       <About t={t} />
-      <ShowProduct t={t} locale={locale} />
+      <DemoShowcase t={t} locale={locale} />
       <Faq label={t.faqLabel} title={t.faqTitle} items={t.faqs} />
       <FinalCta t={t} />
     </PageShell>

@@ -1,6 +1,6 @@
 "use client";
 
-import { demoHref } from "@/lib/demo";
+import { demosHubHref } from "@/lib/demo";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
@@ -72,9 +72,10 @@ export default function Header({
 
   const items = [
     { href: anchor("sluzby"), label: t.nav.services },
+    { href: pathFor("dev", locale), label: t.navDev },
     { href: anchor("postup"), label: t.nav.how },
     { href: anchor("faq"), label: t.nav.faq },
-    { href: demoHref(locale), label: t.navDemo, external: true },
+    { href: demosHubHref(locale), label: t.navDemo, external: true },
     { href: anchor("kontakt"), label: t.nav.contact },
   ];
 
@@ -106,7 +107,7 @@ export default function Header({
         </Link>
 
         <div className="site-header__end">
-          <button type="button" onClick={openBooking} className="btn-header">
+          <button type="button" onClick={() => openBooking()} className="btn-header">
             {t.ctaShort}
           </button>
           <button

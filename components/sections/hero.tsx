@@ -1,6 +1,6 @@
 import type { Content } from "@/lib/content";
 import type { Locale } from "@/lib/routes";
-import { demoHref } from "@/lib/demo";
+import { demosHubHref } from "@/lib/demo";
 import { BookButton } from "@/components/booking";
 import HeroSmoke from "@/components/hero-smoke";
 import Stats from "@/components/sections/stats";
@@ -27,8 +27,8 @@ export default function Hero({ t, locale }: { t: Content; locale: Locale }) {
         </h1>
         <p className="hero__sub">{t.heroSub}</p>
         <div className="hero__actions">
-          <BookButton className="btn-primary">{t.ctaPrimary}</BookButton>
-          <a href={demoHref(locale)} target="_blank" rel="noopener" className="btn-ghost">
+          <BookButton className="btn-primary">{t.heroCta}</BookButton>
+          <a href={demosHubHref(locale)} target="_blank" rel="noopener" className="btn-ghost">
             {t.heroDemoLink}
           </a>
           <a href="#sluzby" className="hero__secondary">

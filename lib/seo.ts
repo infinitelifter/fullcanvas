@@ -50,14 +50,14 @@ const HTML_LANG: Record<Locale, string> = { cs: "cs-CZ", en: "en-US" };
 export const PAGE_SEO: Record<string, Record<Locale, { title: string; description: string }>> = {
   home: {
     cs: {
-      title: "AI automatizace pro firmy: víc zakázek z poptávek | Full Canvas Digital",
+      title: "Vývoj softwaru a AI automatizace pro firmy | Full Canvas Digital",
       description:
-        "AI automatizace pro firmy: odpověď na každou poptávku do minuty, i večer a o víkendu, s termínem a orientační cenou. Napojená na vaše systémy, lidi nenahrazuje.",
+        "Weby a aplikace na míru napojené na vaše systémy a AI automatizace poptávek, nabídek a faktur. Ukázka na vašich datech zdarma, pilot do 30 dní, cena písemně předem.",
     },
     en: {
-      title: "AI automation for companies: more business from your inquiries | Full Canvas Digital",
+      title: "Software development & AI automation for companies | Full Canvas Digital",
       description:
-        "AI automation for companies: every inquiry answered within a minute, evenings and weekends too, with a slot and a rough price. Connected to your systems; it doesn't replace your people.",
+        "Custom websites and applications connected to your systems, plus AI automation for inquiries, quotes and invoices. Free preview on your data, pilot in 30 days, price agreed in writing.",
     },
   },
   demo: {
@@ -216,10 +216,10 @@ export function llmsTxt(): string {
   lines.push(`# ${SITE_NAME}`);
   lines.push("");
   lines.push(
-    "> AI automatizace pro firmy v Česku a na Slovensku. Každá poptávka z e-mailu nebo webu dostane do minuty odpověď s cenou nebo volným termínem, i večer a o víkendu. A opakovaná práce v kanceláři (faktury do Pohody a ERP, nabídky, pohledávky, interní procesy) běží sama.",
+    "> Vývoj softwaru a AI automatizace pro firmy v Česku a na Slovensku. Weby, aplikace a integrace na míru. Běžné poptávky z e-mailu nebo webu dostanou do minuty odpověď s cenou nebo volným termínem a opakovaná práce v kanceláři (faktury do Pohody a ERP, nabídky, pohledávky, interní procesy) běží sama.",
   );
   lines.push(
-    "> AI automation for companies in Czechia and Slovakia. Every email or web inquiry gets a reply with a price or a free slot within a minute, evenings and weekends included. Repetitive office work (invoices into Pohoda and ERPs, quotes, receivables, internal processes) runs on its own.",
+    "> Software development and AI automation for companies in Czechia and Slovakia. Custom websites, applications and integrations. Routine email or web inquiries get a reply with a price or a free slot within a minute; repetitive office work (invoices into Pohoda and ERPs, quotes, receivables, internal processes) runs on its own.",
   );
   lines.push("");
   lines.push(`Kontakt / Contact: ${CONTACT_EMAIL}`);
